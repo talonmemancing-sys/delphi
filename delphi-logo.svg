@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>DELPHI</title>
+  <desc>DELPHI — The cutest oracle on BNB Chain. 15-minute BTC prediction market with loser dividends.</desc>
+
+  <defs>
+    <!-- Outer halo: warm pink to deep purple -->
+    <radialGradient id="bg" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFD9EE"/>
+      <stop offset="55%" stop-color="#FF7AC6"/>
+      <stop offset="100%" stop-color="#7B5CD6"/>
+    </radialGradient>
+    <!-- Crystal ball: white shine through purple core -->
+    <radialGradient id="ball" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#FFE5F5"/>
+      <stop offset="75%" stop-color="#FF7AC6"/>
+      <stop offset="100%" stop-color="#5B3FB7"/>
+    </radialGradient>
+    <!-- Stand gradient -->
+    <linearGradient id="stand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD55C"/>
+      <stop offset="100%" stop-color="#F0A500"/>
+    </linearGradient>
+  </defs>
+
+  <!-- BG circle with thick black border -->
+  <circle cx="128" cy="128" r="120" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#1F1452" stroke-width="8"/>
+
+  <!-- Inner dashed decorative ring -->
+  <circle cx="128" cy="128" r="108" fill="none" stroke="#1F1452" stroke-width="2" stroke-dasharray="3 7" opacity="0.45"/>
+
+  <!-- Floating golden stars: top-left, top-right, bottom-left -->
+  <g fill="#FFC93C" stroke="#1F1452" stroke-width="3" stroke-linejoin="round">
+    <path d="M52,76 L57,93 L74,98 L57,103 L52,120 L47,103 L30,98 L47,93 Z" transform="rotate(10 52 98)"/>
+    <path d="M210,86 L213,99 L226,102 L213,105 L210,118 L207,105 L194,102 L207,99 Z" transform="rotate(-12 210 102)"/>
+    <path d="M58,182 L61,193 L72,196 L61,199 L58,210 L55,199 L44,196 L55,193 Z" transform="rotate(18 58 196)"/>
+  </g>
+
+  <!-- Crystal ball stand -->
+  <path d="M88,206 Q128,200 168,206 L160,222 L96,222 Z"
+        fill="url(#stand)" stroke="#1F1452" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="206" rx="40" ry="5" fill="#F0A500" stroke="#1F1452" stroke-width="3"/>
+
+  <!-- Glow halo behind ball -->
+  <circle cx="128" cy="138" r="78" fill="#FF7AC6" opacity="0.3"/>
+
+  <!-- Crystal ball -->
+  <circle cx="128" cy="138" r="64" fill="url(#ball)" stroke="#1F1452" stroke-width="6"/>
+
+  <!-- BTC symbol inside ball: stroked path so renders without fonts -->
+  <g transform="translate(128 138)">
+    <!-- ₿ glyph drawn as paths for universal compatibility -->
+    <g fill="#FFC93C" stroke="#1F1452" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Vertical stem -->
+      <rect x="-22" y="-36" width="14" height="72" rx="2"/>
+      <!-- Top serif/flag -->
+      <rect x="-15" y="-44" width="6" height="14" rx="1"/>
+      <rect x="-3" y="-44" width="6" height="14" rx="1"/>
+      <!-- Bottom serif/flag -->
+      <rect x="-15" y="30" width="6" height="14" rx="1"/>
+      <rect x="-3" y="30" width="6" height="14" rx="1"/>
+      <!-- Upper bump of B -->
+      <path d="M-8,-30 L8,-30 Q22,-30 22,-15 Q22,0 8,0 L-8,0 Z"/>
+      <!-- Lower bump of B -->
+      <path d="M-8,0 L12,0 Q26,0 26,15 Q26,30 12,30 L-8,30 Z"/>
+    </g>
+  </g>
+
+  <!-- Ball highlights (sparkles) -->
+  <ellipse cx="105" cy="118" rx="22" ry="13" fill="#FFFFFF" opacity="0.7" transform="rotate(-25 105 118)"/>
+  <circle cx="158" cy="172" r="5" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="115" cy="180" r="3" fill="#FFFFFF" opacity="0.5"/>
+</svg>

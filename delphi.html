@@ -1,0 +1,4717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DELPHI 🔮 The Cutest Oracle on BNB Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@500;700;800&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<style>
+  :root {
+    --cream:        #FFF1D6;
+    --cream-deep:   #FFE5B5;
+    --cream-soft:   #FFF8E7;
+    --milk:         #FFFFFF;
+    --grape:        #7B5CD6;
+    --grape-deep:   #5B3FB7;
+    --grape-soft:   #E8DFFF;
+    --bubblegum:    #FF7AC6;
+    --bubblegum-soft:#FFD9EE;
+    --honey:        #FFC93C;
+    --honey-deep:   #F0A500;
+    --mint:         #2BD9A4;
+    --mint-soft:    #C8F5E5;
+    --cherry:       #FF6B6B;
+    --cherry-soft:  #FFD9D9;
+    --night:        #1F1452;
+    --twilight:     #6B5BA0;
+    --shadow-purple:rgba(123, 92, 214, 0.15);
+    --shadow-pink:  rgba(255, 122, 198, 0.18);
+    --shadow-soft:  rgba(31, 20, 82, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--night);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Floating background decorations */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 10% 15%, var(--bubblegum-soft) 0%, transparent 25%),
+      radial-gradient(circle at 90% 30%, var(--grape-soft) 0%, transparent 25%),
+      radial-gradient(circle at 50% 80%, var(--mint-soft) 0%, transparent 30%);
+    opacity: 0.5;
+  }
+
+  .float-deco {
+    position: absolute;
+    pointer-events: none;
+    animation: bob 6s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  ::selection { background: var(--honey); color: var(--night); }
+
+  /* ============ NAV ============ */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 241, 214, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(31, 20, 82, 0.08);
+  }
+
+  .logo {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 32px;
+    color: var(--grape);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    -webkit-text-stroke: 1px var(--night);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-orb {
+    width: 36px;
+    height: 36px;
+    background: radial-gradient(circle at 30% 30%, var(--bubblegum-soft), var(--grape));
+    border-radius: 50%;
+    box-shadow:
+      inset -3px -5px 8px rgba(0,0,0,0.15),
+      0 4px 0 var(--night);
+    position: relative;
+  }
+
+  .logo-orb::after {
+    content: '✦';
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    color: white;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--night);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--grape); }
+
+  .btn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2.5px solid var(--night);
+    text-align: center;
+    justify-content: center;
+  }
+
+  .btn:active { transform: translate(2px, 2px); }
+
+  .btn-primary {
+    background: var(--grape);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 16px;
+    font-size: 15px;
+    box-shadow: 0 4px 0 var(--night);
+  }
+
+  .btn-primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 0 5px 0 var(--night);
+    background: var(--grape-deep);
+  }
+
+  .btn-primary:active {
+    box-shadow: 0 0 0 var(--night);
+  }
+
+  .btn-honey {
+    background: var(--honey);
+    color: var(--night);
+    padding: 18px 32px;
+    border-radius: 20px;
+    font-size: 17px;
+    box-shadow: 0 5px 0 var(--night);
+  }
+
+  .btn-honey:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 0 6px 0 var(--night);
+    background: #FFD55C;
+  }
+
+  .btn-honey:active { box-shadow: 0 0 0 var(--night); }
+
+  .btn-pink {
+    background: var(--bubblegum);
+    color: white;
+    padding: 18px 32px;
+    border-radius: 20px;
+    font-size: 17px;
+    box-shadow: 0 5px 0 var(--night);
+  }
+
+  .btn-pink:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 0 6px 0 var(--night);
+  }
+
+  .btn-pink:active { box-shadow: 0 0 0 var(--night); }
+
+  .btn-ghost {
+    background: white;
+    color: var(--night);
+    padding: 18px 32px;
+    border-radius: 20px;
+    font-size: 17px;
+    box-shadow: 0 5px 0 var(--night);
+  }
+
+  .btn-ghost:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 0 6px 0 var(--night);
+  }
+
+  .btn-ghost:active { box-shadow: 0 0 0 var(--night); }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 60px 32px 100px;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+  }
+
+  /* Soft hero-bg.png watermark — escapes max-width to span full viewport */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    background-image: url('hero-bg.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    opacity: 0.32;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero > * { position: relative; z-index: 1; }
+
+  .deco-cloud-1 { top: 5%; left: 3%; width: 80px; opacity: 0.7; }
+  .deco-cloud-2 { top: 15%; right: 5%; width: 60px; opacity: 0.6; animation-delay: -2s; }
+  .deco-star-1 { top: 20%; left: 45%; width: 40px; animation: spin-slow 8s linear infinite; }
+  .deco-star-2 { bottom: 15%; left: 8%; width: 30px; animation-delay: -3s; }
+  .deco-coin { top: 60%; right: 8%; width: 70px; animation: bob 5s ease-in-out infinite; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: var(--grape);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 100px;
+    border: 2.5px solid var(--night);
+    box-shadow: 0 3px 0 var(--night);
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-tag-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--mint);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 var(--mint);
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(43, 217, 164, 0.7); }
+    50% { box-shadow: 0 0 0 8px rgba(43, 217, 164, 0); }
+  }
+
+  .hero h1 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: clamp(72px, 11vw, 168px);
+    line-height: 0.95;
+    color: var(--grape);
+    -webkit-text-stroke: 3px var(--night);
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    text-shadow: 8px 8px 0 var(--night);
+    position: relative;
+  }
+
+  .hero h1 .accent {
+    color: var(--bubblegum);
+    display: inline-block;
+    transform: rotate(-4deg);
+    font-size: 0.45em;
+    -webkit-text-stroke: 2px var(--night);
+    text-shadow: 4px 4px 0 var(--night);
+    margin-left: 8px;
+    vertical-align: super;
+  }
+
+  .hero p.lead {
+    font-size: 19px;
+    color: var(--night);
+    max-width: 560px;
+    margin: 32px 0 36px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .hero p.lead .hl-purple { background: var(--grape-soft); padding: 0 6px; border-radius: 6px; color: var(--grape-deep); font-weight: 800; }
+  .hero p.lead .hl-pink { background: var(--bubblegum-soft); padding: 0 6px; border-radius: 6px; color: var(--bubblegum); font-weight: 800; }
+  .hero p.lead .hl-honey { background: var(--honey); padding: 0 6px; border-radius: 6px; font-weight: 800; }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+    grid-column: 1 / -1;
+  }
+
+  .stat-card {
+    background: white;
+    border: 2.5px solid var(--night);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: 0 5px 0 var(--night);
+    transition: transform 0.2s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); }
+
+  .stat-icon { font-size: 28px; margin-bottom: 6px; }
+  .stat-value { font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive; font-size: 28px; color: var(--grape); -webkit-text-stroke: 1.5px var(--night); }
+  .stat-label { font-size: 12px; font-weight: 700; color: var(--twilight); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ============ MASCOT ============ */
+  .mascot-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .mascot {
+    width: 100%;
+    max-width: 480px;
+    animation: bob 5s ease-in-out infinite;
+    filter: drop-shadow(8px 12px 0 var(--night));
+  }
+
+  .mascot-bubble {
+    position: absolute;
+    top: 5%;
+    right: -10px;
+    background: white;
+    padding: 14px 20px;
+    border-radius: 24px;
+    border: 2.5px solid var(--night);
+    box-shadow: 0 4px 0 var(--night);
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--grape);
+    transform: rotate(6deg);
+    z-index: 2;
+    animation: wobble 4s ease-in-out infinite;
+  }
+
+  .mascot-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 30px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-right: 2.5px solid var(--night);
+    border-bottom: 2.5px solid var(--night);
+    transform: rotate(45deg);
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    padding: 100px 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 60px;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    background: var(--honey);
+    color: var(--night);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 2.5px solid var(--night);
+    box-shadow: 0 3px 0 var(--night);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transform: rotate(-2deg);
+  }
+
+  .section-title {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.1;
+    color: var(--grape);
+    -webkit-text-stroke: 2.5px var(--night);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    text-shadow: 5px 5px 0 var(--night);
+  }
+
+  .section-title .grape { color: var(--grape); }
+  .section-title .pink { color: var(--bubblegum); }
+  .section-title .honey { color: var(--honey-deep); }
+  .section-title .mint { color: var(--mint); }
+
+  /* Sticker-style accent blocks for section titles — much higher contrast than flat color */
+  .section-title span.grape,
+  .section-title span.pink,
+  .section-title span.honey,
+  .section-title span.mint {
+    display: inline-block;
+    padding: 4px 18px 8px;
+    border-radius: 18px;
+    border: 3px solid var(--night);
+    box-shadow: 0 5px 0 var(--night);
+    -webkit-text-stroke: 1px var(--night);
+    color: white;
+    line-height: 1;
+    margin: 0 6px;
+  }
+  .section-title span.grape  { background: var(--grape);     transform: rotate(-1.5deg); }
+  .section-title span.pink   { background: var(--bubblegum); transform: rotate(1.5deg); }
+  .section-title span.honey  { background: var(--honey);     transform: rotate(-1.2deg); color: var(--night); }
+  .section-title span.mint   { background: var(--mint);      transform: rotate(1.2deg);  color: var(--night); }
+
+  .section-lead {
+    font-size: 18px;
+    color: var(--twilight);
+    font-weight: 600;
+  }
+
+  /* ============ LIVE GAME ============ */
+  .game-box {
+    background: white;
+    border: 3px solid var(--night);
+    border-radius: 32px;
+    box-shadow: 0 10px 0 var(--night);
+    overflow: hidden;
+    max-width: 880px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .game-header {
+    padding: 24px 32px;
+    background: linear-gradient(135deg, var(--grape) 0%, var(--bubblegum) 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--night);
+  }
+
+  .game-header h3 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 26px;
+    -webkit-text-stroke: 1px var(--night);
+    letter-spacing: -0.01em;
+  }
+
+  .game-live {
+    background: var(--cherry);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 2px solid var(--night);
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .game-live-dot {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  .game-body {
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .game-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+  }
+
+  /* ============ K-LINE CHART ============ */
+  .chart-card {
+    background: var(--cream-soft);
+    border: 2.5px solid var(--night);
+    border-radius: 24px;
+    padding: 18px 20px 14px;
+    box-shadow: 0 4px 0 var(--night);
+    position: relative;
+  }
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .chart-title {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 18px;
+    color: var(--night);
+    -webkit-text-stroke: 0.5px var(--night);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .chart-title small {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--twilight);
+    font-weight: 500;
+    -webkit-text-stroke: 0;
+  }
+
+  .chart-source {
+    background: var(--grape-soft);
+    color: var(--grape-deep);
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--grape);
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--twilight);
+  }
+
+  .chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chart-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--night);
+  }
+
+  .chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1.5px dashed rgba(31, 20, 82, 0.15);
+  }
+
+  #klineChart {
+    width: 100%;
+    height: 100%;
+  }
+
+  .chart-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 248, 231, 0.95);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--grape-deep);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.3s;
+  }
+  .chart-overlay.error { color: var(--cherry); }
+  .chart-overlay.hidden { opacity: 0; pointer-events: none; }
+
+  .chart-overlay::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--bubblegum);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: heartbeat 1.2s ease-in-out infinite;
+  }
+  .chart-overlay.hidden::before,
+  .chart-overlay.error::before { display: none; }
+
+  @media (max-width: 960px) {
+    .game-grid { grid-template-columns: 1fr; }
+    .chart-wrapper { height: 180px; }
+  }
+
+  .game-countdown-box {
+    background: var(--cream-soft);
+    border: 2.5px solid var(--night);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .countdown-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--twilight);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .countdown-time {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 84px;
+    color: var(--grape);
+    -webkit-text-stroke: 2px var(--night);
+    line-height: 1;
+    text-shadow: 4px 4px 0 var(--night);
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+
+  .countdown-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--twilight);
+    font-weight: 600;
+  }
+
+  .game-prices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .price-pill {
+    background: white;
+    border: 2px solid var(--night);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .price-pill-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--twilight);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .price-pill-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--night);
+  }
+
+  .price-pill.flame .price-pill-value { color: var(--honey-deep); }
+
+  .game-bet-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bet-card {
+    border: 3px solid var(--night);
+    border-radius: 24px;
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  .bet-card.up {
+    background: var(--mint);
+    box-shadow: 0 6px 0 var(--night);
+  }
+
+  .bet-card.down {
+    background: var(--cherry);
+    box-shadow: 0 6px 0 var(--night);
+  }
+
+  .bet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--night);
+  }
+
+  .bet-card:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--night);
+  }
+
+  .bet-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .bet-card-title {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 22px;
+    color: white;
+    -webkit-text-stroke: 1px var(--night);
+    letter-spacing: -0.01em;
+  }
+
+  .bet-card-arrow {
+    background: white;
+    color: var(--night);
+    border: 2px solid var(--night);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .bet-card-stats {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    text-shadow: 1px 1px 0 var(--night);
+  }
+
+  .bet-card-stats .pool { font-family: 'DM Mono', monospace; }
+
+  .bet-card-pool-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.4);
+    border: 1.5px solid var(--night);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .bet-card-pool-fill {
+    height: 100%;
+    background: white;
+  }
+
+  /* Stronger paper grain noise overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0 0.32  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ============ HAND-DRAWN DECORATIONS ============ */
+  .squiggle {
+    display: block;
+    width: 100%;
+    height: 16px;
+    margin: -2px auto 8px;
+    color: var(--bubblegum);
+    overflow: visible;
+  }
+
+  .section-header .squiggle {
+    max-width: 280px;
+    margin-bottom: 24px;
+  }
+
+  .squiggle path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Caveat-font handwritten annotations */
+  .note {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    color: var(--grape);
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .note-lg { font-size: 32px; }
+  .note-md { font-size: 26px; }
+  .note-sm { font-size: 20px; }
+
+  .note.pink { color: var(--bubblegum); }
+  .note.honey { color: var(--honey-deep); }
+
+  .note-arrow {
+    width: 40px;
+    height: 28px;
+    display: inline-block;
+  }
+  .note-arrow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Washi tape (use as pseudo-element via class) */
+  .washi {
+    position: relative;
+  }
+  .washi::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 90px;
+    height: 26px;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,0.4) 6px 12px),
+      var(--bubblegum);
+    border-left: 1px dashed rgba(0,0,0,0.15);
+    border-right: 1px dashed rgba(0,0,0,0.15);
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .washi-honey::before { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,0.4) 6px 12px), var(--honey); }
+  .washi-mint::before { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,0.4) 6px 12px), var(--mint); }
+  .washi-grape::before { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,0.4) 6px 12px), var(--grape); }
+  .washi-tilt-l::before { transform: translateX(-50%) rotate(-8deg); left: 28%; top: -10px; }
+  .washi-tilt-r::before { transform: translateX(-50%) rotate(7deg); left: 72%; top: -10px; }
+
+  /* Image slot — graceful fallback when AI-generated image is missing */
+  .img-slot {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  .img-slot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .img-slot[data-prompt]::after {
+    content: '🖼️ ' attr(data-prompt-short);
+    display: none;
+  }
+  .img-slot.show-fallback img { display: none; }
+
+  /* Sticker shadow utility */
+  .sticker {
+    filter: drop-shadow(4px 6px 0 rgba(31,20,82,0.15)) drop-shadow(-1px -1px 0 white) drop-shadow(1px 1px 0 white);
+  }
+
+  /* Per-child rotations to break the perfect grid */
+  .stat-card:nth-child(1) { transform: rotate(-1.5deg); }
+  .stat-card:nth-child(2) { transform: rotate(0.8deg); }
+  .stat-card:nth-child(3) { transform: rotate(-0.4deg); }
+  .stat-card:nth-child(4) { transform: rotate(1.6deg); }
+  .stat-card:hover { transform: translateY(-4px) rotate(0deg) !important; }
+
+  .step-card:nth-child(1) { transform: rotate(-1deg); }
+  .step-card:nth-child(2) { transform: rotate(1.2deg); }
+  .step-card:nth-child(3) { transform: rotate(-0.7deg); }
+  .step-card:nth-child(4) { transform: rotate(1.4deg); }
+  .step-card:hover { transform: translateY(-6px) rotate(0deg) !important; box-shadow: 0 10px 0 var(--night); }
+
+  /* Free-floating annotations */
+  .floating-note {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* ============ DAPP UI ============ */
+
+  /* Demo mode banner (shown when contracts not deployed) */
+  .demo-banner {
+    background: var(--honey);
+    border-bottom: 3px solid var(--night);
+    padding: 10px 20px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--night);
+    letter-spacing: 0.02em;
+  }
+  .demo-banner code { background: rgba(0,0,0,0.1); padding: 2px 8px; border-radius: 6px; font-family: 'DM Mono', monospace; font-size: 12px; }
+
+  /* Toast notifications */
+  .toast-container {
+    position: fixed;
+    top: 100px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    max-width: 380px;
+  }
+  .toast {
+    background: white;
+    border: 2.5px solid var(--night);
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 5px 0 var(--night);
+    font-weight: 700;
+    font-size: 14px;
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 240px;
+    animation: toastIn 0.3s ease-out;
+  }
+  .toast.success { background: var(--mint); }
+  .toast.error { background: var(--cherry); color: white; }
+  .toast.info { background: var(--honey); }
+  .toast.removing { animation: toastOut 0.3s ease-in forwards; }
+  .toast .icon { font-size: 22px; flex-shrink: 0; line-height: 1; }
+  .toast .body { line-height: 1.35; word-break: break-word; }
+  .toast .body small { display: block; font-weight: 600; opacity: 0.8; font-size: 12px; margin-top: 2px; font-family: 'DM Mono', monospace; }
+  @keyframes toastIn { from { transform: translateX(110%); opacity: 0; } }
+  @keyframes toastOut { to { transform: translateX(110%); opacity: 0; } }
+
+  /* Wallet pill (when connected, replaces Connect button) */
+  .wallet-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 11px 16px;
+    background: var(--mint);
+    color: var(--night);
+    border: 2.5px solid var(--night);
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--night);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .wallet-pill:hover { transform: translate(-1px, -1px); box-shadow: 0 4px 0 var(--night); }
+  .wallet-pill .pill-dot {
+    width: 8px; height: 8px;
+    background: var(--grape);
+    border-radius: 50%;
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+  .wallet-pill .pill-bal {
+    font-family: 'Bagel Fat One', cursive;
+    font-size: 13px;
+    color: var(--grape-deep);
+    -webkit-text-stroke: 0.3px var(--grape-deep);
+  }
+
+  /* Bet amount input + buttons */
+  .bet-input-wrap {
+    background: var(--cream-soft);
+    border: 2.5px solid var(--night);
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 4px;
+  }
+  .bet-input-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--twilight);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .bet-input-label .balance { color: var(--grape-deep); cursor: pointer; text-transform: none; letter-spacing: 0; font-family: 'DM Mono', monospace; }
+  .bet-input-label .balance:hover { text-decoration: underline; }
+  .bet-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 2px solid var(--night);
+    border-radius: 14px;
+    padding: 10px 14px;
+  }
+  .bet-input input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--night);
+    background: transparent;
+    width: 100%;
+    -moz-appearance: textfield;
+  }
+  .bet-input input::-webkit-outer-spin-button,
+  .bet-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .bet-input span {
+    font-family: 'Bagel Fat One', cursive;
+    font-size: 14px;
+    color: var(--grape);
+    -webkit-text-stroke: 0.5px var(--grape-deep);
+    flex-shrink: 0;
+  }
+  .bet-quick {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .bet-quick button {
+    flex: 1;
+    padding: 7px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--night);
+    background: white;
+    border: 2px solid var(--night);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .bet-quick button:hover { background: var(--honey); }
+
+  /* Existing bet from current round */
+  .existing-bet {
+    background: var(--grape-soft);
+    border: 2px solid var(--grape);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--grape-deep);
+    font-weight: 700;
+    display: none;
+  }
+  .existing-bet.visible { display: block; }
+
+  /* My Stats section */
+  .my-stats-section { background: var(--cream); }
+
+  .stats-card {
+    background: white;
+    border: 3px solid var(--night);
+    border-radius: 28px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 0 var(--night);
+    margin-bottom: 24px;
+  }
+
+  .connect-prompt {
+    text-align: center;
+    padding: 32px 20px;
+  }
+  .connect-prompt p {
+    font-size: 17px;
+    color: var(--twilight);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .stats-cell {
+    background: var(--cream-soft);
+    border: 2.5px solid var(--night);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .stats-cell-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--twilight);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .stats-cell-value {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 26px;
+    color: var(--grape);
+    -webkit-text-stroke: 1px var(--night);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    word-break: break-all;
+  }
+  .stats-cell-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--twilight);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .stats-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .stats-actions .btn { flex: 1; min-width: 140px; }
+
+  .past-rounds-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  .past-round {
+    background: var(--cream-soft);
+    border: 2px solid var(--night);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+  }
+  .past-round .pos { font-weight: 800; }
+  .past-round .pos.bull { color: var(--mint); }
+  .past-round .pos.bear { color: var(--cherry); }
+  .past-round .result.won { color: var(--mint); font-weight: 800; }
+  .past-round .result.lost { color: var(--cherry); font-weight: 800; }
+  .past-round .result.pending { color: var(--twilight); }
+  .past-round .epoch { color: var(--twilight); }
+  .past-round button {
+    margin-left: auto;
+    background: var(--honey);
+    border: 2px solid var(--night);
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--night);
+  }
+  .past-round button:hover { transform: translate(-1px, -1px); box-shadow: 0 3px 0 var(--night); }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .toast-container { top: 80px; right: 12px; left: 12px; max-width: none; }
+  }
+
+  /* ========================================================
+                       DESIGN OVERHAUL v2
+     Goal: Polished DeFi feel (PancakeSwap-class), not meme.
+     - Kanit display + Inter body + JetBrains Mono numbers
+     - No webkit-text-stroke, no chunky black drop-shadow
+     - Softer borders (1.5px) + translucent shadows
+     - Cleaner color palette (less candy, more harmony)
+     - Comprehensive mobile responsiveness
+     ======================================================== */
+
+  /* Refined color palette */
+  :root {
+    --primary:       #7C5CFF;
+    --primary-dark:  #6044E6;
+    --primary-soft:  #EFEAFF;
+    --accent:        #FF6B9D;
+    --accent-soft:   #FFE4EE;
+    --success:       #14C29C;
+    --success-soft:  #DBF6EE;
+    --danger:        #F35C5C;
+    --danger-soft:   #FFE0E0;
+    --warning:       #F5B83C;
+    --warning-soft:  #FFF1D0;
+    --bg:            #FAF9FF;
+    --surface:       #FFFFFF;
+    --surface-2:     #F4F1FB;
+    --text:          #1A1140;
+    --text-muted:    #6B6485;
+    --text-subtle:   #9C95B8;
+    --border:        rgba(26, 17, 64, 0.10);
+    --border-strong: rgba(26, 17, 64, 0.16);
+    --shadow-sm:     0 1px 2px rgba(26, 17, 64, 0.04), 0 1px 1px rgba(26, 17, 64, 0.04);
+    --shadow-md:     0 2px 6px rgba(26, 17, 64, 0.06), 0 4px 12px rgba(26, 17, 64, 0.04);
+    --shadow-lg:     0 4px 16px rgba(124, 92, 255, 0.10), 0 12px 32px rgba(26, 17, 64, 0.06);
+  }
+
+  /* Background pattern: subtle, no paper grain */
+  body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+    font-weight: 500 !important;
+  }
+  body::before, body::after { display: none !important; }
+  body { background-image: none !important; }
+
+  /* Typography: Kanit for display, drop the meme font, drop text-stroke and shadow */
+  h1, h2, h3, h4, h5, h6,
+  .hero h1, .tribute h2, .final-card h2, .section-title,
+  .game-header h3, .countdown-time, .stat-value, .stats-cell-value,
+  .step-card h4, .flow-step h4, .faq-q,
+  .tokenomics-info h5, .tokenomics-pct, .pie-center-label,
+  .bet-card-title, .price-pill-value, .btn, .logo {
+    font-family: 'Kanit', 'Inter', 'Noto Sans SC', 'Noto Sans KR', sans-serif !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    letter-spacing: -0.01em !important;
+    font-weight: 700 !important;
+  }
+
+  code, pre, .mono, .countdown-time, .stat-value, .stats-cell-value,
+  .price-pill-value, .countdown-sub, .toast .body small,
+  .past-round, .chart-legend, .balance, .bet-input input,
+  .pill-bal, .epoch, .stats-cell-sub {
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace !important;
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: saturate(140%) blur(18px) !important;
+    -webkit-backdrop-filter: saturate(140%) blur(18px) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm) !important;
+  }
+  .logo {
+    color: var(--text) !important;
+    font-size: 22px !important;
+    letter-spacing: -0.02em !important;
+  }
+  .logo-orb {
+    background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+    border: 0 !important;
+    box-shadow: 0 2px 8px rgba(124, 92, 255, 0.4) !important;
+  }
+  .nav-links a {
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+  }
+  .nav-links a:hover { color: var(--primary) !important; }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+    font-weight: 700 !important;
+  }
+  .btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-md) !important;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+    color: white !important;
+  }
+  .btn-pink {
+    background: linear-gradient(135deg, var(--accent), #FF8AB5) !important;
+    color: white !important;
+  }
+  .btn-honey {
+    background: linear-gradient(135deg, var(--warning), #FFCC5C) !important;
+    color: var(--text) !important;
+  }
+  .btn-mint {
+    background: linear-gradient(135deg, var(--success), #1FE3B5) !important;
+    color: white !important;
+  }
+  .btn-ghost {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border-strong) !important;
+  }
+  .btn-ghost:hover { background: var(--surface-2) !important; }
+
+  /* ============ CARDS, BORDERS, SHADOWS ============ */
+  .game-card,
+  .stats-card,
+  .step-card,
+  .faq-item,
+  .pie-card,
+  .tokenomics-list-card,
+  .chart-card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow-md) !important;
+    transform: none !important;
+  }
+  .game-card { box-shadow: var(--shadow-lg) !important; }
+
+  /* Game header gradient */
+  .game-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%) !important;
+    border-bottom: 0 !important;
+    padding: 22px 28px !important;
+  }
+  .game-header h3 { color: white !important; font-size: 19px !important; }
+  .game-status { background: rgba(255,255,255,0.20) !important; border: 0 !important; color: white !important; }
+  .game-status span:not(.live-pulse) { color: white !important; }
+
+  /* Bet cards */
+  .bet-card {
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--shadow-sm) !important;
+    transform: none !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+  }
+  .bet-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-md) !important;
+  }
+  .bet-card.up {
+    background: linear-gradient(135deg, var(--success-soft), #F0FDF7) !important;
+    border-color: rgba(20, 194, 156, 0.30) !important;
+  }
+  .bet-card.up:hover { border-color: var(--success) !important; }
+  .bet-card.up .bet-card-title,
+  .bet-card.up .bet-card-arrow { color: var(--success) !important; }
+  .bet-card.down {
+    background: linear-gradient(135deg, var(--danger-soft), #FFF5F5) !important;
+    border-color: rgba(243, 92, 92, 0.30) !important;
+  }
+  .bet-card.down:hover { border-color: var(--danger) !important; }
+  .bet-card.down .bet-card-title,
+  .bet-card.down .bet-card-arrow { color: var(--danger) !important; }
+  .bet-card-title { font-size: 16px !important; }
+  .bet-card-pool-fill {
+    background: linear-gradient(90deg, var(--primary), var(--accent)) !important;
+  }
+
+  /* Countdown */
+  .game-countdown-box {
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft)) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 20px !important;
+    transform: none !important;
+  }
+  .countdown-time {
+    color: var(--primary) !important;
+    font-size: 72px !important;
+    font-weight: 800 !important;
+  }
+  .countdown-label, .countdown-sub { color: var(--text-muted) !important; }
+
+  /* Price pills */
+  .price-pill {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    transform: none !important;
+  }
+  .price-pill.flame {
+    background: linear-gradient(135deg, var(--warning-soft), #FFF8E1) !important;
+    border-color: rgba(245, 184, 60, 0.30) !important;
+  }
+  .price-pill-label { color: var(--text-muted) !important; font-weight: 600 !important; }
+  .price-pill-value { color: var(--text) !important; }
+
+  /* Hero */
+  .hero h1 {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 60%, var(--warning) 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    font-size: clamp(48px, 8vw, 96px) !important;
+    line-height: 1 !important;
+  }
+  .hero p { color: var(--text-muted) !important; font-size: 18px !important; }
+
+  .hero-stats { gap: 16px !important; }
+  .stat-card {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--shadow-sm) !important;
+    padding: 20px 22px !important;
+    transform: none !important;
+  }
+  .stat-card::before, .stat-card::after { display: none !important; }
+  .stat-value { color: var(--primary) !important; font-size: 28px !important; }
+  .stat-label { color: var(--text-muted) !important; font-weight: 600 !important; font-size: 13px !important; }
+
+  /* Section titles — clean, no tilt, no stroke */
+  .section-title {
+    color: var(--text) !important;
+    font-size: clamp(32px, 5vw, 48px) !important;
+    line-height: 1.15 !important;
+    transform: none !important;
+  }
+  .section-title .grape { color: var(--primary) !important; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; -webkit-background-clip: initial !important; }
+  .section-title .pink  { color: var(--accent)  !important; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+  .section-title .honey { color: var(--warning) !important; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+  .section-title .mint  { color: var(--success) !important; background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+  .section-eyebrow {
+    background: var(--primary-soft) !important;
+    color: var(--primary-dark) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+    padding: 6px 14px !important;
+    border-radius: 100px !important;
+    font-weight: 700 !important;
+  }
+  .squiggle, .squiggle-mint, .underline-art { display: none !important; }
+
+  /* Steps */
+  .step-card {
+    padding: 28px 24px !important;
+    text-align: left !important;
+    transform: none !important;
+  }
+  .step-card::before, .step-card::after, .step-card .note { display: none !important; }
+  .step-num {
+    background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+    color: white !important;
+    border: 0 !important;
+    box-shadow: 0 4px 12px rgba(124, 92, 255, 0.35) !important;
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 18px !important;
+  }
+  .step-card h4 { color: var(--text) !important; font-size: 19px !important; margin-bottom: 8px !important; }
+  .step-card p { color: var(--text-muted) !important; font-size: 14px !important; line-height: 1.6 !important; }
+
+  /* Tokenomics */
+  .tokenomics-list-card { padding: 32px !important; }
+  .tokenomics-row {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 18px !important;
+    padding: 18px 20px !important;
+    transform: none !important;
+    margin-bottom: 12px !important;
+  }
+  .tokenomics-row.buyback {
+    background: linear-gradient(135deg, var(--warning-soft), #FFF8E5) !important;
+  }
+  .tokenomics-row.dividend {
+    background: linear-gradient(135deg, var(--accent-soft), #FFEEF6) !important;
+  }
+  .tokenomics-pct { color: var(--text) !important; font-size: 36px !important; font-weight: 800 !important; }
+  .tokenomics-info h5 { font-size: 17px !important; color: var(--text) !important; margin-bottom: 4px !important; }
+  .tokenomics-info p { color: var(--text-muted) !important; font-size: 13px !important; line-height: 1.5 !important; }
+
+  .pie-card {
+    padding: 32px !important;
+    transform: none !important;
+  }
+  .pie-card::before, .pie-card::after { display: none !important; }
+  .pie-center-label { color: var(--text) !important; font-size: 18px !important; }
+
+  /* Tribute (the big "Lost? You still win!" card) */
+  .tribute {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%) !important;
+    border: 0 !important;
+    border-radius: 32px !important;
+    box-shadow: var(--shadow-lg) !important;
+    transform: none !important;
+  }
+  .tribute::before, .tribute::after, .tribute .note { display: none !important; }
+  .tribute h2 { color: white !important; font-size: clamp(32px, 5vw, 56px) !important; }
+  .tribute p { color: rgba(255, 255, 255, 0.92) !important; }
+  .tribute-flow {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(20px) !important;
+  }
+  .flow-step h4 { color: white !important; }
+  .flow-step p { color: rgba(255, 255, 255, 0.85) !important; }
+  .flow-step-emoji {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 0 !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+  }
+  .flow-arrow { color: rgba(255, 255, 255, 0.65) !important; }
+
+  /* FAQ */
+  .faq-item {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    transform: none !important;
+    margin-bottom: 8px !important;
+  }
+  .faq-item::before, .faq-item::after { display: none !important; }
+  .faq-q { color: var(--text) !important; font-size: 16px !important; }
+  .faq-a { color: var(--text-muted) !important; line-height: 1.65 !important; }
+
+  /* Final CTA */
+  .final-cta {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 35%, var(--accent) 100%) !important;
+    border: 0 !important;
+    border-radius: 32px !important;
+    transform: none !important;
+  }
+  .final-cta::before, .final-cta::after { display: none !important; }
+  .final-card {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+    transform: none !important;
+    /* extra tinting layer in case backdrop-filter fails (older browsers) */
+    box-shadow: inset 0 0 0 9999px rgba(26, 17, 64, 0.10) !important;
+  }
+  .final-card h2 {
+    color: white !important;
+    font-size: clamp(28px, 4vw, 42px) !important;
+    text-shadow: 0 2px 12px rgba(26, 17, 64, 0.25) !important;
+  }
+  .final-card p {
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: 0 1px 6px rgba(26, 17, 64, 0.20) !important;
+  }
+  .final-countdown-box {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  }
+  .final-countdown { color: white !important; }
+  .final-countdown-label { color: rgba(255, 255, 255, 0.85) !important; }
+  #executeBtn {
+    background: white !important;
+    color: var(--primary) !important;
+    border: 0 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  /* My Stats */
+  .my-stats-section { background: var(--bg) !important; }
+  .stats-cell {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+  }
+  .stats-cell-value {
+    color: var(--primary) !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+  }
+
+  /* Past rounds */
+  .past-round {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+  }
+
+  /* Toast */
+  .toast {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-lg) !important;
+  }
+  .toast.success { background: var(--success) !important; color: white !important; }
+  .toast.error { background: var(--danger) !important; color: white !important; }
+  .toast.info { background: var(--primary) !important; color: white !important; }
+
+  /* Wallet pill */
+  .wallet-pill {
+    background: linear-gradient(135deg, var(--success-soft), white) !important;
+    border: 1px solid var(--border-strong) !important;
+    box-shadow: var(--shadow-sm) !important;
+    color: var(--text) !important;
+  }
+  .pill-bal { color: var(--primary) !important; -webkit-text-stroke: 0 !important; }
+
+  /* Bet input */
+  .bet-input-wrap {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+  }
+  .bet-input {
+    background: var(--surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 12px !important;
+    transition: border-color 0.15s ease !important;
+  }
+  .bet-input:focus-within { border-color: var(--primary) !important; }
+  .bet-input span { color: var(--primary) !important; -webkit-text-stroke: 0 !important; }
+  .bet-quick button {
+    background: var(--surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 8px !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+  }
+  .bet-quick button:hover {
+    background: var(--primary) !important;
+    color: white !important;
+    border-color: var(--primary) !important;
+  }
+  .existing-bet {
+    background: var(--primary-soft) !important;
+    color: var(--primary-dark) !important;
+    border: 1px solid rgba(124, 92, 255, 0.20) !important;
+    border-radius: 10px !important;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--surface) !important;
+    border-top: 1px solid var(--border) !important;
+  }
+
+  /* Demo banner */
+  .demo-banner {
+    background: var(--warning-soft) !important;
+    border-bottom: 1px solid var(--warning) !important;
+    color: var(--text) !important;
+  }
+  .demo-banner code {
+    background: rgba(0, 0, 0, 0.06) !important;
+    color: var(--primary) !important;
+    border-radius: 4px !important;
+  }
+
+  /* Hide all the meme decorations */
+  .note, .washi-tape, .doodle, .sparkle,
+  span.note-md, span.note-sm, .note-honey, .note-mint, .note-cherry,
+  .grain { display: none !important; }
+
+  /* ============ FIX: bet-card-stats text was white on now-light bg ============ */
+  .bet-card-stats {
+    color: var(--text) !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+  }
+  .bet-card-stats > span:first-child > span:first-child {
+    /* "Payout" label */
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+  }
+  /* The multiplier (1.81×) — tint by direction so it pops */
+  .bet-card.up #bullPayout {
+    color: var(--success) !important;
+    font-weight: 800 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+  .bet-card.down #bearPayout {
+    color: var(--danger) !important;
+    font-weight: 800 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+  .bet-card-stats .pool {
+    color: var(--text-muted) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+  }
+  .bet-card-pool-bar {
+    background: rgba(26, 17, 64, 0.06) !important;
+    border: 0 !important;
+    height: 5px !important;
+    border-radius: 100px !important;
+    overflow: hidden !important;
+  }
+  .bet-card-pool-fill { border-radius: 100px !important; }
+
+  /* Header status text fix - was inheriting white but got broken by overhaul */
+  .game-status .live-pulse { background: white !important; }
+
+  /* ============ FIX: hero-bg mobile overflow ============ */
+  /* Hide the heavy decorative bg on mobile — it's purely decorative and gets
+     stretched by background-size:cover on narrow viewports. */
+  @media (max-width: 768px) {
+    .hero::before { display: none !important; }
+    .deco-cloud-1, .deco-cloud-2, .deco-star-1, .deco-star-2,
+    .deco-coin, .deco-sparkle { display: none !important; }
+    /* Replace with a subtle gradient as alternative */
+    .hero {
+      background: radial-gradient(circle at 20% 0%, rgba(124, 92, 255, 0.10) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 30%, rgba(255, 107, 157, 0.08) 0%, transparent 50%),
+                  var(--bg) !important;
+    }
+  }
+
+  /* Make sure body never gets horizontal scroll regardless of bg tricks */
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  /* Lang switcher — clean version */
+  .lang-btn {
+    font-family: 'Inter', sans-serif !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border-strong) !important;
+    box-shadow: var(--shadow-sm) !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+  }
+  .lang-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-md) !important;
+    background: var(--surface-2) !important;
+  }
+  .lang-menu {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--shadow-lg) !important;
+    padding: 4px !important;
+  }
+  .lang-menu button {
+    font-family: 'Inter', sans-serif !important;
+    color: var(--text) !important;
+    border-radius: 8px !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+  .lang-menu button:hover { background: var(--primary-soft) !important; color: var(--primary-dark) !important; }
+  .lang-menu button.active { background: var(--primary) !important; color: white !important; }
+
+  /* Execute strip "ring the bell" — clean version */
+  .game-execute {
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft)) !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 20px 28px !important;
+  }
+  .execute-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+    color: white !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px rgba(124, 92, 255, 0.30) !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    font-family: 'Kanit', sans-serif !important;
+    font-weight: 700 !important;
+  }
+  .execute-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(124, 92, 255, 0.40) !important;
+  }
+  .execute-info { color: var(--text-muted) !important; }
+  .execute-info strong { color: var(--text) !important; }
+
+  /* Flow-step cards inside tribute — original was white bg, we forced white text
+     onto it, making everything invisible. Now: frosted glass cards on dark gradient. */
+  .flow-step {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: white !important;
+    box-shadow: inset 0 0 0 9999px rgba(26, 17, 64, 0.05) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-radius: 18px !important;
+    padding: 22px !important;
+    transform: none !important;
+  }
+  .flow-step:hover {
+    transform: translateY(-2px) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), inset 0 0 0 9999px rgba(26, 17, 64, 0.05) !important;
+  }
+  .flow-step-emoji {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 0 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 26px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 12px !important;
+    border-radius: 14px !important;
+  }
+  .flow-step-label {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    -webkit-text-stroke: 0 !important;
+    letter-spacing: 0.08em !important;
+  }
+  .flow-step h4 {
+    color: white !important;
+    font-size: 18px !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: 0 1px 4px rgba(26, 17, 64, 0.20) !important;
+  }
+  .flow-step p {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    text-shadow: 0 1px 3px rgba(26, 17, 64, 0.15) !important;
+  }
+  .flow-arrow {
+    color: rgba(255, 255, 255, 0.65) !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+  }
+
+  /* Footer — restore dark bg, the white text was invisible on previous white override */
+  footer {
+    background: var(--text) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-top: 0 !important;
+    padding: 56px 24px 24px !important;
+  }
+  .footer-col h6 {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-family: 'Kanit', 'Inter', sans-serif !important;
+    -webkit-text-stroke: 0 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 14px !important;
+  }
+  .footer-col p, .footer-col a {
+    color: rgba(255, 255, 255, 0.60) !important;
+    font-size: 14px !important;
+    transition: color 0.15s ease !important;
+  }
+  .footer-col a:hover { color: var(--accent) !important; }
+  .footer-logo {
+    color: white !important;
+    -webkit-text-stroke: 0 !important;
+    font-family: 'Kanit', 'Inter', sans-serif !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+  }
+  .footer-bottom {
+    color: rgba(255, 255, 255, 0.45) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* ============ K-LINE / TRADINGVIEW ============ */
+  .chart-card { padding: 0 !important; overflow: hidden !important; }
+  .chart-header {
+    padding: 16px 20px !important;
+    border-bottom: 1px solid var(--border) !important;
+    background: var(--surface-2) !important;
+    margin-bottom: 0 !important;
+  }
+  .chart-title {
+    font-family: 'Kanit', sans-serif !important;
+    color: var(--text) !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+  }
+  .chart-title small {
+    font-family: 'JetBrains Mono', monospace !important;
+    color: var(--text-muted) !important;
+    font-weight: 500 !important;
+  }
+  .chart-source {
+    background: var(--primary-soft) !important;
+    color: var(--primary-dark) !important;
+    border: 0 !important;
+  }
+  .chart-legend { color: var(--text-muted) !important; }
+  .chart-legend strong { color: var(--text) !important; font-family: 'JetBrains Mono', monospace !important; }
+  .chart-wrapper {
+    height: 360px !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    background: var(--surface) !important;
+  }
+  .chart-overlay {
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: var(--primary) !important;
+    border-radius: 0 !important;
+  }
+
+  /* ============ MOBILE ============ */
+  @media (max-width: 960px) {
+    nav { padding: 12px 16px !important; gap: 8px !important; }
+    .nav-links { display: none !important; }
+    .logo { font-size: 19px !important; }
+    .logo-orb { width: 28px !important; height: 28px !important; }
+
+    section { padding: 48px 16px !important; }
+    .container { padding: 0 !important; }
+
+    /* Hero */
+    .hero { padding: 36px 16px 48px !important; }
+    .hero-grid { grid-template-columns: 1fr !important; gap: 28px !important; text-align: center !important; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+    .hero h1 { font-size: clamp(36px, 10vw, 52px) !important; line-height: 1.05 !important; }
+    .hero p { font-size: 15px !important; line-height: 1.55 !important; }
+    .hero-actions { flex-wrap: wrap !important; gap: 8px !important; }
+    .mascot { max-width: 200px !important; margin: 0 auto !important; }
+    .stat-card { padding: 12px 14px !important; border-radius: 14px !important; }
+    .stat-value { font-size: 22px !important; }
+    .stat-label { font-size: 11px !important; }
+
+    /* Section headers */
+    .section-header { margin-bottom: 32px !important; }
+    .section-title { font-size: 28px !important; line-height: 1.15 !important; }
+    .section-eyebrow { font-size: 11px !important; padding: 5px 12px !important; }
+    .section-sub { font-size: 14px !important; }
+
+    /* Game card */
+    .game-card { border-radius: 20px !important; }
+    .game-header { padding: 16px 20px !important; flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; }
+    .game-header h3 { font-size: 16px !important; }
+    .game-status { font-size: 11px !important; padding: 5px 10px !important; }
+    .game-body { padding: 16px !important; gap: 14px !important; }
+    .game-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+
+    /* Chart */
+    .chart-wrapper { height: 280px !important; }
+    .chart-header { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; padding: 12px 16px !important; }
+    .chart-title { font-size: 14px !important; }
+    .chart-legend { font-size: 11px !important; flex-wrap: wrap !important; gap: 10px !important; }
+
+    /* Countdown */
+    .game-countdown-box { padding: 18px 16px !important; border-radius: 16px !important; }
+    .countdown-time { font-size: 52px !important; line-height: 1 !important; }
+    .countdown-label { font-size: 12px !important; }
+    .countdown-sub { font-size: 11px !important; }
+    .game-prices { grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-top: 14px !important; }
+    .price-pill { padding: 10px 12px !important; }
+    .price-pill-label { font-size: 10px !important; }
+    .price-pill-value { font-size: 14px !important; }
+
+    /* Bet UI */
+    .bet-input-wrap { padding: 12px 14px !important; }
+    .bet-input { padding: 8px 12px !important; }
+    .bet-input input { font-size: 16px !important; }
+    .bet-input span { font-size: 13px !important; }
+    .bet-quick button { font-size: 11px !important; padding: 6px 0 !important; min-height: 32px !important; }
+    .bet-card { padding: 14px 16px !important; min-height: auto !important; }
+    .bet-card-title { font-size: 15px !important; }
+    .bet-card-arrow { font-size: 22px !important; }
+    .bet-card-stats { font-size: 12px !important; margin-top: 6px !important; }
+    .existing-bet { font-size: 12px !important; padding: 8px 12px !important; }
+
+    /* Execute strip */
+    .game-execute { padding: 14px 18px !important; flex-direction: column !important; gap: 10px !important; align-items: stretch !important; }
+    .execute-btn { width: 100% !important; }
+    .execute-info { font-size: 12px !important; text-align: center !important; }
+
+    /* My stats */
+    .stats-card { padding: 20px !important; border-radius: 18px !important; }
+    .stats-grid { grid-template-columns: 1fr !important; gap: 10px !important; margin-bottom: 14px !important; }
+    .stats-cell { padding: 14px 16px !important; }
+    .stats-cell-label { font-size: 10px !important; }
+    .stats-cell-value { font-size: 22px !important; }
+    .stats-cell-sub { font-size: 10px !important; }
+    .stats-actions { flex-direction: column !important; gap: 8px !important; }
+    .stats-actions .btn { width: 100% !important; min-height: 44px !important; }
+    .past-round { font-size: 12px !important; padding: 10px 12px !important; gap: 8px !important; flex-wrap: wrap !important; }
+
+    /* How it works */
+    .steps-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .step-card { padding: 20px !important; }
+    .step-num { width: 38px !important; height: 38px !important; font-size: 16px !important; margin-bottom: 12px !important; }
+    .step-card h4 { font-size: 17px !important; }
+    .step-card p { font-size: 13px !important; }
+
+    /* Tokenomics */
+    .tokenomics-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+    .pie-card { max-width: 280px !important; margin: 0 auto !important; padding: 24px !important; }
+    .pie-center-label { font-size: 14px !important; }
+    .tokenomics-list-card { padding: 22px !important; }
+    .tokenomics-row { padding: 14px 16px !important; }
+    .tokenomics-pct { font-size: 26px !important; }
+    .tokenomics-emoji { font-size: 28px !important; }
+    .tokenomics-info h5 { font-size: 14px !important; }
+    .tokenomics-info p { font-size: 12px !important; line-height: 1.5 !important; }
+
+    /* Tribute */
+    .tribute { padding: 36px 22px !important; border-radius: 24px !important; }
+    .tribute h2 { font-size: clamp(24px, 7vw, 36px) !important; }
+    .tribute p { font-size: 14px !important; }
+    .tribute-flow { grid-template-columns: 1fr !important; gap: 12px !important; padding: 16px !important; }
+    .flow-step { padding: 14px !important; }
+    .flow-step h4 { font-size: 14px !important; }
+    .flow-step p { font-size: 12px !important; }
+    .flow-step-emoji { width: 40px !important; height: 40px !important; font-size: 22px !important; }
+    .flow-arrow { transform: rotate(90deg) !important; font-size: 18px !important; }
+
+    /* FAQ */
+    .faq-item { padding: 16px 18px !important; }
+    .faq-q { font-size: 14px !important; gap: 10px !important; }
+    .faq-a { font-size: 13px !important; padding-top: 10px !important; }
+
+    /* Final CTA */
+    .final-cta { padding: 40px 16px !important; border-radius: 24px !important; margin: 0 8px !important; }
+    .final-card { padding: 32px 22px !important; border-radius: 20px !important; }
+    .final-card h2 { font-size: 26px !important; }
+    .final-card p { font-size: 13px !important; }
+    .final-countdown-box { padding: 16px !important; margin: 16px 0 !important; }
+    .final-countdown { font-size: 40px !important; }
+    .final-countdown-label { font-size: 11px !important; }
+    #executeBtn { width: 100% !important; padding: 14px !important; font-size: 14px !important; }
+
+    /* Toast / Demo / Footer */
+    .toast-container { top: 70px !important; right: 12px !important; left: 12px !important; max-width: none !important; }
+    .toast { min-width: 0 !important; width: 100% !important; padding: 12px 14px !important; font-size: 13px !important; }
+    .demo-banner { padding: 8px 12px !important; font-size: 11px !important; line-height: 1.4 !important; }
+    .demo-banner code { font-size: 10px !important; padding: 1px 5px !important; }
+    footer { padding: 40px 16px 20px !important; }
+    .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 24px !important; margin-bottom: 24px !important; }
+    .footer-col h6 { font-size: 12px !important; margin-bottom: 10px !important; }
+    .footer-col p, .footer-col a { font-size: 13px !important; margin-bottom: 6px !important; }
+    .footer-logo { font-size: 20px !important; }
+    .footer-bottom { font-size: 11px !important; padding-top: 16px !important; }
+
+    /* Buttons */
+    .btn { padding: 12px 18px !important; min-height: 44px !important; font-size: 14px !important; }
+    .lang-btn { padding: 9px 12px !important; font-size: 12px !important; }
+    .wallet-pill { padding: 9px 12px !important; font-size: 12px !important; }
+    .pill-bal { display: none !important; }
+  }
+
+  @media (max-width: 480px) {
+    section { padding: 40px 14px !important; }
+    .hero { padding: 28px 14px 40px !important; }
+    .hero h1 { font-size: clamp(32px, 9vw, 42px) !important; }
+    .hero-stats { grid-template-columns: 1fr 1fr !important; }
+    .hero-stats .stat-card:last-child { grid-column: span 2 !important; }
+    .section-title { font-size: 24px !important; }
+    .countdown-time { font-size: 44px !important; }
+    .game-prices { grid-template-columns: 1fr !important; }
+    .footer-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+    .chart-wrapper { height: 240px !important; }
+    .tokenomics-pct { font-size: 22px !important; }
+    .stats-cell-value { font-size: 20px !important; }
+    .final-card h2 { font-size: 22px !important; }
+    .final-countdown { font-size: 34px !important; }
+    .past-round .epoch, .past-round .pos { font-size: 11px !important; }
+  }
+
+  .lang-switcher {
+    position: relative;
+  }
+
+  .lang-btn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 11px 16px;
+    background: white;
+    color: var(--night);
+    border: 2.5px solid var(--night);
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--night);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .lang-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 0 4px 0 var(--night);
+  }
+
+  .lang-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--night); }
+
+  .lang-arrow {
+    font-size: 11px;
+    transition: transform 0.2s;
+    margin-left: -2px;
+  }
+
+  .lang-switcher.open .lang-arrow { transform: rotate(180deg); }
+
+  .lang-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 170px;
+    background: white;
+    border: 2.5px solid var(--night);
+    border-radius: 16px;
+    box-shadow: 0 6px 0 var(--night);
+    padding: 6px;
+    display: none;
+    z-index: 200;
+  }
+
+  .lang-switcher.open .lang-menu { display: block; }
+
+  .lang-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--night);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .lang-menu button:hover { background: var(--cream-deep); }
+  .lang-menu button.active { background: var(--grape); color: white; }
+
+  /* ============ EXECUTE STRIP ============ */
+  .game-execute {
+    border-top: 3px dashed var(--night);
+    padding: 22px 36px;
+    background: var(--cream-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    transition: background 0.3s;
+  }
+
+  .game-execute.ready { background: linear-gradient(90deg, var(--cream-deep), var(--honey)); }
+  .game-execute.executing { background: linear-gradient(90deg, var(--grape-soft), var(--bubblegum-soft)); }
+
+  .execute-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .execute-icon {
+    font-size: 36px;
+    display: inline-block;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .game-execute.ready .execute-icon { animation: bellShake 0.5s ease-in-out infinite; }
+  .game-execute.executing .execute-icon { animation: spin-slow 1.2s linear infinite; }
+
+  @keyframes bellShake {
+    0%, 100% { transform: rotate(-18deg) translateY(0); }
+    50% { transform: rotate(18deg) translateY(-4px); }
+  }
+
+  .execute-text-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .execute-text {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 19px;
+    color: var(--night);
+    -webkit-text-stroke: 0.5px var(--night);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .execute-sub {
+    font-size: 12.5px;
+    color: var(--twilight);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .execute-sub #executeTime {
+    font-family: 'DM Mono', monospace;
+    color: var(--grape);
+    font-weight: 700;
+  }
+
+  .execute-btn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 16px 28px;
+    border-radius: 18px;
+    border: 2.5px solid var(--night);
+    cursor: not-allowed;
+    background: #E0D6C0;
+    color: var(--twilight);
+    box-shadow: 0 4px 0 var(--night);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .game-execute.ready .execute-btn {
+    background: var(--honey);
+    color: var(--night);
+    cursor: pointer;
+    animation: pulseGlow 1.4s ease-in-out infinite;
+  }
+
+  .game-execute.ready .execute-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 0 5px 0 var(--night), 0 0 24px rgba(255, 201, 60, 0.6);
+    background: #FFD55C;
+    animation: none;
+  }
+
+  .game-execute.ready .execute-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--night);
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 4px 0 var(--night), 0 0 0 0 rgba(255, 201, 60, 0.7); }
+    50% { box-shadow: 0 4px 0 var(--night), 0 0 0 14px rgba(255, 201, 60, 0); }
+  }
+
+  .game-execute.executing .execute-btn {
+    background: var(--grape);
+    color: white;
+    cursor: wait;
+  }
+
+  .execute-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2.5px solid white;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin-fast 0.7s linear infinite;
+  }
+
+  @keyframes spin-fast { to { transform: rotate(360deg); } }
+
+  @keyframes flashFade {
+    0% { opacity: 0; }
+    25% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .step-card {
+    background: white;
+    border: 3px solid var(--night);
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: 0 6px 0 var(--night);
+    transition: transform 0.2s;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 10px 0 var(--night);
+  }
+
+  .step-number {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--honey);
+    color: var(--night);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2.5px solid var(--night);
+    box-shadow: 0 3px 0 var(--night);
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-card:nth-child(2) .step-number { background: var(--bubblegum); color: white; }
+  .step-card:nth-child(3) .step-number { background: var(--mint); }
+  .step-card:nth-child(4) .step-number { background: var(--grape); color: white; }
+
+  .step-icon-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 24px;
+    border: 2.5px solid var(--night);
+    background: var(--cream-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 12px auto 24px;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1);
+  }
+
+  .step-card:nth-child(1) .step-icon-box { background: var(--honey); }
+  .step-card:nth-child(2) .step-icon-box { background: var(--bubblegum-soft); }
+  .step-card:nth-child(3) .step-icon-box { background: var(--mint-soft); }
+  .step-card:nth-child(4) .step-icon-box { background: var(--grape-soft); }
+
+  .step-card h4 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 22px;
+    color: var(--night);
+    margin-bottom: 12px;
+    -webkit-text-stroke: 1px var(--night);
+  }
+
+  .step-card p {
+    font-size: 14.5px;
+    color: var(--twilight);
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  .step-card p strong { color: var(--grape); font-weight: 800; }
+
+  /* Step character image (replaces emoji box when present) */
+  .step-img {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 8px auto 16px;
+    object-fit: contain;
+    filter: drop-shadow(4px 5px 0 rgba(31, 20, 82, 0.12));
+  }
+
+  /* ============ TOKENOMICS ============ */
+  .coffer { background: var(--cream-soft); border-radius: 0; }
+
+  .coffer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .pie-wrap {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .pie-wrap svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    filter: drop-shadow(6px 6px 0 var(--night));
+  }
+
+  .pie-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 28%;
+    line-height: 1.1;
+  }
+
+  .pie-center-emoji { font-size: 38px; margin-bottom: 6px; }
+  .pie-center-label {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 20px;
+    color: var(--night);
+    -webkit-text-stroke: 1px var(--night);
+    white-space: nowrap;
+  }
+
+  .pie-center-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--twilight);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  /* CJK languages need tighter spacing — uppercase doesn't apply, text is already glyph-based */
+  :lang(zh) .pie-center-sub, :lang(ko) .pie-center-sub {
+    text-transform: none;
+    letter-spacing: 0.04em;
+    font-size: 12px;
+  }
+
+  .tokenomics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tokenomics-row {
+    background: white;
+    border: 2.5px solid var(--night);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 5px 0 var(--night);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.2s;
+  }
+
+  .tokenomics-row:hover { transform: translateX(8px); }
+
+  .tokenomics-pct {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 40px;
+    -webkit-text-stroke: 1.5px var(--night);
+    line-height: 1;
+    min-width: 100px;
+  }
+
+  .tokenomics-row.dev .tokenomics-pct { color: var(--grape); }
+  .tokenomics-row.buyback .tokenomics-pct { color: var(--honey-deep); }
+  .tokenomics-row.dividend .tokenomics-pct { color: var(--bubblegum); }
+
+  .tokenomics-info { flex: 1; }
+  .tokenomics-info h5 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 18px;
+    margin-bottom: 4px;
+    -webkit-text-stroke: 0.5px var(--night);
+    color: var(--night);
+  }
+
+  .tokenomics-info p {
+    color: var(--twilight);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .tokenomics-emoji {
+    font-size: 36px;
+    background: var(--cream);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2.5px solid var(--night);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.1);
+  }
+
+  /* ============ TRIBUTE / LOSER DIVIDEND ============ */
+  .tribute {
+    background: linear-gradient(135deg, var(--bubblegum) 0%, var(--grape) 100%);
+    color: white;
+    text-align: center;
+    border-top: 3px solid var(--night);
+    border-bottom: 3px solid var(--night);
+    padding: 120px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tribute::before {
+    content: '⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐';
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    font-size: 14px;
+    opacity: 0.4;
+    letter-spacing: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .tribute::after {
+    content: '⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐';
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    font-size: 14px;
+    opacity: 0.4;
+    letter-spacing: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .tribute h2 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 1;
+    -webkit-text-stroke: 2.5px var(--night);
+    text-shadow: 8px 8px 0 var(--night);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .tribute h2 em {
+    font-style: normal;
+    color: var(--honey);
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+
+  /* CJK: thinner stroke, lighter or no shadow — Chinese strokes are already dense,
+     a heavy black drop-shadow turns them into mush at this font size. */
+  :lang(zh) .tribute h2,
+  :lang(ko) .tribute h2 {
+    -webkit-text-stroke-width: 1px;
+    letter-spacing: 0;
+    text-shadow: 3px 3px 0 var(--night);
+  }
+
+  :lang(zh) .hero h1,
+  :lang(ko) .hero h1 {
+    -webkit-text-stroke-width: 1px;
+    letter-spacing: 0;
+    text-shadow: 4px 4px 0 var(--night);
+  }
+
+  :lang(zh) .final-card h2,
+  :lang(ko) .final-card h2 {
+    -webkit-text-stroke-width: 1px;
+    letter-spacing: 0;
+    text-shadow: none;  /* on honey bg, dark shadow looks like a ghost */
+  }
+
+  :lang(zh) .section-title,
+  :lang(ko) .section-title {
+    -webkit-text-stroke-width: 0.8px;
+    letter-spacing: 0;
+    text-shadow: 2px 2px 0 var(--night);
+  }
+
+  /* Tighter stroke on CJK accent stickers too */
+  :lang(zh) .section-title span.grape,
+  :lang(zh) .section-title span.pink,
+  :lang(zh) .section-title span.honey,
+  :lang(zh) .section-title span.mint,
+  :lang(ko) .section-title span.grape,
+  :lang(ko) .section-title span.pink,
+  :lang(ko) .section-title span.honey,
+  :lang(ko) .section-title span.mint {
+    -webkit-text-stroke-width: 0;
+  }
+
+  :lang(zh) .countdown-time,
+  :lang(ko) .countdown-time {
+    text-shadow: 3px 3px 0 var(--night);
+  }
+
+  /* Stat values, tokenomics percentages — these are mostly numbers but the
+     unit labels next to them might be CJK. Keep stroke light. */
+  :lang(zh) .stat-value,
+  :lang(ko) .stat-value,
+  :lang(zh) .stats-cell-value,
+  :lang(ko) .stats-cell-value,
+  :lang(zh) .pie-center-label,
+  :lang(ko) .pie-center-label,
+  :lang(zh) .step-card h4,
+  :lang(ko) .step-card h4,
+  :lang(zh) .flow-step h4,
+  :lang(ko) .flow-step h4,
+  :lang(zh) .faq-q,
+  :lang(ko) .faq-q,
+  :lang(zh) .tokenomics-info h5,
+  :lang(ko) .tokenomics-info h5 {
+    -webkit-text-stroke-width: 0.5px;
+  }
+
+  .tribute-lead {
+    font-size: 20px;
+    max-width: 720px;
+    margin: 0 auto 60px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .tribute-flow {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .flow-step {
+    background: white;
+    color: var(--night);
+    border: 3px solid var(--night);
+    border-radius: 24px;
+    padding: 28px 24px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 280px;
+    box-shadow: 0 6px 0 var(--night);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .flow-step:hover { transform: translateY(-6px) rotate(2deg); }
+  .flow-step:nth-child(odd):hover { transform: translateY(-6px) rotate(-2deg); }
+
+  .flow-step-emoji {
+    font-size: 56px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .flow-step-label {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 13px;
+    color: var(--bubblegum);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .flow-step h4 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 22px;
+    color: var(--night);
+    margin-bottom: 8px;
+    -webkit-text-stroke: 0.5px var(--night);
+  }
+
+  .flow-step p {
+    font-size: 14px;
+    color: var(--twilight);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .flow-arrow {
+    align-self: center;
+    font-size: 32px;
+    color: white;
+    font-weight: 900;
+    text-shadow: 3px 3px 0 var(--night);
+  }
+
+  /* ============ FAQ ============ */
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    background: white;
+    border: 2.5px solid var(--night);
+    border-radius: 20px;
+    box-shadow: 0 5px 0 var(--night);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 20px 24px;
+    cursor: pointer;
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 19px;
+    color: var(--night);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    -webkit-text-stroke: 0.5px var(--night);
+  }
+
+  .faq-toggle {
+    background: var(--honey);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--night);
+    box-shadow: 0 2px 0 var(--night);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    transition: transform 0.3s;
+    color: var(--night);
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+
+  .faq-item.open .faq-toggle { transform: rotate(45deg); background: var(--cherry); color: white; }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s;
+    color: var(--twilight);
+    font-weight: 500;
+    line-height: 1.65;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 400px;
+  }
+
+  .faq-a-inner { padding: 0 24px 22px; }
+
+  /* ============ FINAL CTA ============ */
+  .final {
+    text-align: center;
+    padding: 140px 32px;
+  }
+
+  .final-card {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--honey);
+    border: 3px solid var(--night);
+    border-radius: 32px;
+    padding: 64px 32px;
+    box-shadow: 0 10px 0 var(--night);
+    position: relative;
+  }
+
+  .final-card::before {
+    content: '🔮';
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 56px;
+    background: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--night);
+    box-shadow: 0 4px 0 var(--night);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .final-card h2 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: clamp(40px, 6vw, 72px);
+    color: var(--bubblegum);
+    -webkit-text-stroke: 2.5px var(--night);
+    line-height: 1.1;
+    margin: 24px 0 20px;
+    letter-spacing: -0.02em;
+    text-shadow: 5px 5px 0 var(--night);
+  }
+
+  .final-card p {
+    font-size: 18px;
+    color: var(--night);
+    font-weight: 600;
+    margin-bottom: 32px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .final-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--night);
+    color: white;
+    padding: 60px 32px 24px;
+    border-top: 3px solid var(--night);
+  }
+
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .footer-col h6 {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 16px;
+    color: var(--honey);
+    margin-bottom: 16px;
+    -webkit-text-stroke: 0.5px var(--honey);
+  }
+
+  .footer-col p, .footer-col a {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+
+  .footer-col a:hover { color: var(--bubblegum); }
+
+  .footer-logo {
+    font-family: 'Bagel Fat One', 'ZCOOL QingKe HuangYou', 'Black Han Sans', cursive;
+    font-size: 32px;
+    color: white;
+    -webkit-text-stroke: 1px white;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 20px 60px; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .mascot-wrap { order: -1; }
+    .mascot { max-width: 320px; }
+    section { padding: 80px 20px; }
+    .game-body { padding: 24px; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .coffer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .countdown-time { font-size: 64px; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+
+  @media (max-width: 560px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .game-body { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Demo mode banner (hidden once contracts are deployed) -->
+<div class="demo-banner" id="demoBanner" style="display:none;">
+  ⚠️ <strong>Demo mode</strong> · Contracts not yet deployed. Set <code>PREDICTION_ADDR</code> &amp; <code>TOKEN_ADDR</code> in &lt;script&gt; to go live.
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-orb"></span>
+    DELPHI
+  </a>
+  <ul class="nav-links">
+    <li><a href="#play" data-i18n="nav.play">Play</a></li>
+    <li><a href="#how" data-i18n="nav.how">How it Works</a></li>
+    <li><a href="#tokenomics" data-i18n="nav.tok">Tokenomics</a></li>
+    <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+  </ul>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" id="langBtn" aria-label="Language">
+        🌐 <span id="langCurrent">EN</span> <span class="lang-arrow">▾</span>
+      </button>
+      <div class="lang-menu">
+        <button data-lang="en">🇺🇸 English</button>
+        <button data-lang="zh">🇨🇳 中文</button>
+        <button data-lang="ko">🇰🇷 한국어</button>
+        <button data-lang="id">🇮🇩 Bahasa</button>
+      </div>
+    </div>
+    <a href="#" class="btn btn-primary" id="connectBtn" data-i18n="nav.connect">🔮 Connect Wallet</a>
+  </div>
+</nav>
+
+<!-- Toast container for tx notifications -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Floating decorations -->
+  <svg class="float-deco deco-cloud-1" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20,40 Q15,20 35,25 Q40,10 55,20 Q70,15 75,30 Q90,30 85,45 L20,45 Z" fill="white" stroke="#1F1452" stroke-width="3"/>
+  </svg>
+  <svg class="float-deco deco-cloud-2" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20,40 Q15,20 35,25 Q40,10 55,20 Q70,15 75,30 Q90,30 85,45 L20,45 Z" fill="white" stroke="#1F1452" stroke-width="3"/>
+  </svg>
+  <svg class="float-deco deco-star-1" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25,5 L31,20 L46,20 L34,30 L39,45 L25,36 L11,45 L16,30 L4,20 L19,20 Z" fill="#FFC93C" stroke="#1F1452" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+  <svg class="float-deco deco-star-2" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+    <path d="M25,5 L31,20 L46,20 L34,30 L39,45 L25,36 L11,45 L16,30 L4,20 L19,20 Z" fill="#FF7AC6" stroke="#1F1452" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+  <svg class="float-deco deco-coin" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="40" cy="40" r="32" fill="#FFC93C" stroke="#1F1452" stroke-width="3"/>
+    <circle cx="40" cy="40" r="24" fill="none" stroke="#1F1452" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="40" y="50" text-anchor="middle" font-family="Bagel Fat One" font-size="28" fill="#1F1452" font-weight="900">₿</text>
+  </svg>
+
+  <div style="position:relative;">
+    <span class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      <span data-i18n="hero.tag">LIVE ON BNB CHAIN · POWERED BY FLAP</span>
+    </span>
+    <h1>DELPHI<span class="accent">!</span></h1>
+    <svg class="squiggle" viewBox="0 0 280 16" preserveAspectRatio="none" style="max-width:340px; margin: -10px 0 0; color: var(--bubblegum);">
+      <path d="M2,8 Q35,2 68,8 T134,8 T200,8 T266,8" />
+    </svg>
+    <p class="lead" data-i18n-html="hero.lead">
+      The cutest oracle on BNB Chain. <span class="hl-purple">Predict if BTC goes up or down</span> in 15 minutes.
+      Win? You take a slice of the loser pool. <span class="hl-pink">Lose? You still earn BNB forever</span> through our magical Loser Tribute. <span class="hl-honey">Nobody leaves empty-handed.</span> ✨
+    </p>
+    <div class="hero-actions" style="position:relative;">
+      <a href="#play" class="btn btn-honey" data-i18n="hero.cta1">🎯 Start Predicting</a>
+      <a href="#how" class="btn btn-ghost" data-i18n="hero.cta2">How does it work?</a>
+      <span class="note note-md pink" style="position:absolute; top:-30px; right:-40px; transform: rotate(-8deg);">
+        free to play! <svg class="note-arrow" viewBox="0 0 40 28"><path d="M2,4 Q15,22 35,18 M28,12 L35,18 L30,24" /></svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="mascot-wrap">
+    <div class="mascot-bubble" data-i18n="mascot.bubble">I see... up! 📈✨</div>
+    <span class="note note-lg honey" style="position:absolute; top:42%; left:-30px; transform: rotate(-12deg); z-index:5;">
+      <svg class="note-arrow" viewBox="0 0 40 28"><path d="M38,4 Q25,22 5,18 M12,12 L5,18 L10,24" /></svg> hi friend!
+    </span>
+    <!-- AI-generated mascot image overrides SVG when present -->
+    <img class="mascot-img sticker" src="mascot.png" alt="Delphi Oracle"
+         style="display:none; max-width:480px; width:100%; animation: bob 5s ease-in-out infinite;"
+         onload="this.style.display='block'; const fb=this.parentElement.querySelector('.mascot'); if(fb) fb.style.display='none';"
+         onerror="this.remove();">
+    <!-- Mascot SVG: cute hooded oracle holding crystal ball -->
+    <svg class="mascot" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+      <!-- sparkles bg -->
+      <g fill="#FFC93C" stroke="#1F1452" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M50,80 L55,95 L70,100 L55,105 L50,120 L45,105 L30,100 L45,95 Z"/>
+        <path d="M340,60 L344,72 L356,76 L344,80 L340,92 L336,80 L324,76 L336,72 Z"/>
+        <path d="M360,260 L363,270 L373,273 L363,276 L360,286 L357,276 L347,273 L357,270 Z"/>
+      </g>
+      <g fill="#FF7AC6" stroke="#1F1452" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M30,200 L34,212 L46,216 L34,220 L30,232 L26,220 L14,216 L26,212 Z"/>
+      </g>
+
+      <!-- body / robe -->
+      <path d="M80,400 Q80,260 200,250 Q320,260 320,400 Q320,440 280,460 L120,460 Q80,440 80,400 Z"
+            fill="#7B5CD6" stroke="#1F1452" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- robe shadow -->
+      <path d="M120,460 Q200,470 280,460 L260,440 Q200,448 140,440 Z"
+            fill="#5B3FB7" stroke="#1F1452" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- robe trim -->
+      <path d="M105,420 Q130,400 200,400 Q270,400 295,420" fill="none" stroke="#FFC93C" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="200" cy="400" r="8" fill="#FFC93C" stroke="#1F1452" stroke-width="3"/>
+
+      <!-- hood top point -->
+      <path d="M195,80 Q200,60 205,80 L200,95 Z" fill="#5B3FB7" stroke="#1F1452" stroke-width="4" stroke-linejoin="round"/>
+
+      <!-- hood -->
+      <path d="M110,200 Q100,140 200,90 Q300,140 290,200 Q290,260 200,260 Q110,260 110,200 Z"
+            fill="#7B5CD6" stroke="#1F1452" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- hood inner shadow -->
+      <ellipse cx="200" cy="220" rx="80" ry="40" fill="#1F1452"/>
+
+      <!-- face area (lighter for visibility) -->
+      <path d="M140,210 Q140,185 200,180 Q260,185 260,210 Q260,235 200,240 Q140,235 140,210 Z"
+            fill="#F5E8FF" stroke="#1F1452" stroke-width="4"/>
+
+      <!-- eyes -->
+      <ellipse cx="175" cy="210" rx="8" ry="14" fill="#1F1452"/>
+      <ellipse cx="225" cy="210" rx="8" ry="14" fill="#1F1452"/>
+      <!-- eye sparkles -->
+      <circle cx="178" cy="205" r="3" fill="white"/>
+      <circle cx="228" cy="205" r="3" fill="white"/>
+      <circle cx="172" cy="216" r="1.5" fill="white"/>
+      <circle cx="222" cy="216" r="1.5" fill="white"/>
+
+      <!-- cheeks -->
+      <ellipse cx="160" cy="225" rx="9" ry="6" fill="#FF7AC6" opacity="0.8"/>
+      <ellipse cx="240" cy="225" rx="9" ry="6" fill="#FF7AC6" opacity="0.8"/>
+
+      <!-- mouth (smile) -->
+      <path d="M192,228 Q200,234 208,228" stroke="#1F1452" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+      <!-- arms holding ball -->
+      <path d="M120,330 Q115,310 130,300 L160,295 Q170,310 165,330 Z" fill="#7B5CD6" stroke="#1F1452" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M280,330 Q285,310 270,300 L240,295 Q230,310 235,330 Z" fill="#7B5CD6" stroke="#1F1452" stroke-width="5" stroke-linejoin="round"/>
+
+      <!-- crystal ball glow -->
+      <circle cx="200" cy="340" r="80" fill="#FF7AC6" opacity="0.25"/>
+
+      <!-- crystal ball -->
+      <circle cx="200" cy="340" r="62" fill="url(#ballGrad)" stroke="#1F1452" stroke-width="5"/>
+      <defs>
+        <radialGradient id="ballGrad" cx="0.35" cy="0.35">
+          <stop offset="0%" stop-color="#FFE5F5"/>
+          <stop offset="50%" stop-color="#FF7AC6"/>
+          <stop offset="100%" stop-color="#7B5CD6"/>
+        </radialGradient>
+      </defs>
+
+      <!-- crystal ball shine -->
+      <ellipse cx="180" cy="320" rx="20" ry="14" fill="white" opacity="0.55"/>
+      <circle cx="220" cy="360" r="5" fill="white" opacity="0.6"/>
+
+      <!-- BTC inside crystal ball -->
+      <text x="200" y="358" text-anchor="middle" font-family="Bagel Fat One" font-size="56" fill="#FFC93C" stroke="#1F1452" stroke-width="2" font-weight="900">₿</text>
+
+      <!-- ball stand -->
+      <path d="M170,400 Q200,395 230,400 L225,415 L175,415 Z" fill="#FFC93C" stroke="#1F1452" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Stats banner -->
+  <div class="hero-stats">
+    <div class="stat-card washi">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-value">12,847</div>
+      <div class="stat-label" data-i18n="stats.l1">Prophecies Made</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-value">234.5</div>
+      <div class="stat-label" data-i18n="stats.l2">BNB Paid Out</div>
+    </div>
+    <div class="stat-card washi washi-honey washi-tilt-r">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value">8.2M</div>
+      <div class="stat-label" data-i18n="stats.l3">$DELPHI Burned</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-value">3,492</div>
+      <div class="stat-label" data-i18n="stats.l4">Faithful Players</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE GAME -->
+<section id="play">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="game.eyebrow">🎮 Live Now</span>
+      <h2 class="section-title" data-i18n-html="game.title">Place your <span class="grape">prophecy</span></h2>
+      <svg class="squiggle" viewBox="0 0 280 16" preserveAspectRatio="none" style="max-width:280px; margin:8px auto 24px; color: var(--bubblegum);">
+        <path d="M2,8 Q35,2 68,8 T134,8 T200,8 T266,8" />
+      </svg>
+      <p class="section-lead" data-i18n="game.lead">A new round opens every 15 minutes. Stake $DELPHI, pick a side, wait for the reveal.</p>
+    </div>
+
+    <div class="game-box">
+      <div class="game-header">
+        <h3>🔮 <span data-i18n="game.round">Round</span> #01247</h3>
+        <span class="game-live">
+          <span class="game-live-dot"></span>
+          <span data-i18n="game.live">LIVE</span>
+        </span>
+      </div>
+
+      <div class="game-body">
+        <!-- BTC/USD chart (TradingView visual + Chainlink prices for settlement) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">
+              <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <strong>BTC/USD</strong>
+                <small>· 1m</small>
+                <span class="chart-source">📊 TradingView</span>
+              </span>
+            </div>
+            <div class="chart-legend">
+              <span>🔒 Lock <strong id="chartLockPrice">$—</strong></span>
+              <span>📊 Live <strong id="chartLivePrice">$—</strong></span>
+              <span style="color:var(--primary-dark);font-size:11px;font-weight:700;">⚡ Chainlink</span>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div id="tradingview_btc"></div>
+          </div>
+        </div>
+
+        <div class="game-grid">
+          <!-- countdown -->
+          <div class="game-countdown-box" style="position:relative;">
+            <span class="note note-md honey" style="position:absolute; top:-22px; right:-12px; transform: rotate(8deg); z-index:5;">
+              magic ✨
+            </span>
+            <div class="countdown-label" data-i18n="game.reveal_in">⏰ Reveal in</div>
+            <div class="countdown-time" id="countdown">11:23</div>
+            <div class="countdown-sub" data-i18n="game.closes">Round closes in 9:53</div>
+
+            <div class="game-prices">
+              <div class="price-pill flame">
+                <div class="price-pill-label" data-i18n="game.lock">🔒 Lock Price</div>
+                <div class="price-pill-value">$106,420.50</div>
+              </div>
+              <div class="price-pill">
+                <div class="price-pill-label" data-i18n="game.live_p">📊 Live Price</div>
+                <div class="price-pill-value" id="livePrice">$106,847.21</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- bet buttons -->
+          <div class="game-bet-side">
+            <div class="bet-input-wrap">
+              <div class="bet-input-label">
+                <span>💰 Bet Amount</span>
+                <span class="balance" id="betBalance" title="Click to fill MAX">Balance: —</span>
+              </div>
+              <div class="bet-input">
+                <input type="number" id="betAmount" placeholder="100" min="0" step="any">
+                <span>$DELPHI</span>
+              </div>
+              <div class="bet-quick">
+                <button data-amount="10">10</button>
+                <button data-amount="100">100</button>
+                <button data-amount="1000">1k</button>
+                <button data-amount="max">MAX</button>
+              </div>
+            </div>
+            <div class="existing-bet" id="existingBet"></div>
+            <button class="bet-card up" id="betBullBtn">
+              <div class="bet-card-top">
+                <span class="bet-card-title" data-i18n="game.up">📈 BTC GOES UP</span>
+                <span class="bet-card-arrow">↑</span>
+              </div>
+              <div class="bet-card-stats">
+                <span><span data-i18n="game.payout">Payout</span> <span id="bullPayout">1.81×</span></span>
+                <span class="pool" id="bullPool">245,820 $DELPHI</span>
+              </div>
+              <div class="bet-card-pool-bar"><div class="bet-card-pool-fill" id="bullBar" style="width:55.3%"></div></div>
+            </button>
+
+            <button class="bet-card down" id="betBearBtn">
+              <div class="bet-card-top">
+                <span class="bet-card-title" data-i18n="game.down">📉 BTC GOES DOWN</span>
+                <span class="bet-card-arrow">↓</span>
+              </div>
+              <div class="bet-card-stats">
+                <span><span data-i18n="game.payout2">Payout</span> <span id="bearPayout">2.24×</span></span>
+                <span class="pool" id="bearPool">198,440 $DELPHI</span>
+              </div>
+              <div class="bet-card-pool-bar"><div class="bet-card-pool-fill" id="bearBar" style="width:44.7%"></div></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Execute Round strip -->
+      <div class="game-execute" id="gameExecute">
+        <div class="execute-info">
+          <span class="execute-icon" id="executeIcon">🛎️</span>
+          <div class="execute-text-wrap">
+            <span class="execute-text" id="executeText" data-i18n="exec.meditating">The oracle is meditating...</span>
+            <span class="execute-sub" id="executeSub"><span data-i18n="exec.reveal">Reveal in</span> <span id="executeTime">11:23</span> · <span data-i18n="exec.anyone">Anyone can ring the bell when ready</span></span>
+          </div>
+        </div>
+        <button class="execute-btn" id="executeBtn" disabled>
+          <span id="executeLabel" data-i18n="exec.notyet">⏳ Not yet</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY STATS -->
+<section id="my-stats" class="my-stats-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">👤 <span data-i18n="stats.eyebrow">Your dApp</span></span>
+      <h2 class="section-title" data-i18n-html="stats.title">Your <span class="grape">prophecies</span></h2>
+    </div>
+
+    <!-- When wallet not connected -->
+    <div class="stats-card" id="connectPromptCard">
+      <div class="connect-prompt">
+        <p data-i18n="stats.connectMsg">🔮 Connect your wallet to track your prophecies, claim winnings, and earn BNB dividends.</p>
+        <button class="btn btn-honey" id="connectPromptBtn">
+          🔮 <span data-i18n="stats.connectBtn">Connect Wallet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- When connected -->
+    <div class="stats-card" id="userStatsCard" style="display:none;">
+      <div class="stats-grid">
+        <div class="stats-cell">
+          <div class="stats-cell-label">💰 <span data-i18n="stats.balance">Balance</span></div>
+          <div class="stats-cell-value" id="myBalance">—</div>
+          <div class="stats-cell-sub">$DELPHI</div>
+        </div>
+        <div class="stats-cell">
+          <div class="stats-cell-label">⚖️ <span data-i18n="stats.weight">Loss Weight</span></div>
+          <div class="stats-cell-value" id="myLossWeight">—</div>
+          <div class="stats-cell-sub" id="myLossShare">— of total</div>
+        </div>
+        <div class="stats-cell">
+          <div class="stats-cell-label">💜 <span data-i18n="stats.dividend">Claimable BNB</span></div>
+          <div class="stats-cell-value" id="myDividend">—</div>
+          <div class="stats-cell-sub" id="myCooldown">&nbsp;</div>
+        </div>
+      </div>
+      <div class="stats-actions">
+        <button class="btn btn-pink" id="claimDividendBtn">
+          💜 <span data-i18n="stats.claimDiv">Claim BNB Dividend</span>
+        </button>
+        <button class="btn btn-ghost" id="claimAllBtn">
+          🏆 <span data-i18n="stats.claimAll">Claim All Winnings</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Past rounds -->
+    <div class="stats-card" id="userRoundsCard" style="display:none;">
+      <h3 style="font-family:'Bagel Fat One','ZCOOL QingKe HuangYou','Black Han Sans',cursive; font-size:22px; color:var(--night); margin-bottom:16px; -webkit-text-stroke:0.5px var(--night);">
+        📜 <span data-i18n="stats.history">Your prophecy history</span>
+      </h3>
+      <div class="past-rounds-list" id="pastRoundsList">
+        <div style="text-align:center; padding:20px; color:var(--twilight); font-weight:600;" data-i18n="stats.noHistory">
+          No bets yet — place your first prophecy above!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="how.eyebrow">📖 The Ritual</span>
+      <h2 class="section-title" data-i18n-html="how.title">How does <span class="pink">DELPHI</span> work?</h2>
+      <svg class="squiggle" viewBox="0 0 280 16" preserveAspectRatio="none" style="max-width:280px; margin:8px auto 24px; color: var(--bubblegum);">
+        <path d="M2,8 Q35,2 68,8 T134,8 T200,8 T266,8" />
+      </svg>
+      <p class="section-lead" data-i18n="how.lead">Four simple steps. No PhDs in finance required. Even your grandma can do it. 👵</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <img src="step1.png" alt="" class="step-img" style="display:none;"
+
+             onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+
+             onerror="this.remove();">
+
+        <div class="step-icon-box">🎯</div>
+        <h4 data-i18n="how.s1h">Pick a side</h4>
+        <p data-i18n-html="how.s1p">Stake your <strong>$DELPHI</strong> on whether BTC goes UP or DOWN. Bets close 90s before the reveal.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <img src="step2.png" alt="" class="step-img" style="display:none;"
+
+             onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+
+             onerror="this.remove();">
+
+        <div class="step-icon-box">🔒</div>
+        <h4 data-i18n="how.s2h">Price locks</h4>
+        <p data-i18n-html="how.s2p">The <strong>Chainlink Oracle</strong> snapshots BTC's price on-chain. The bet is sealed forever.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <img src="step3.png" alt="" class="step-img" style="display:none;"
+
+             onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+
+             onerror="this.remove();">
+
+        <div class="step-icon-box">⏰</div>
+        <h4 data-i18n="how.s3h">Wait 15 min</h4>
+        <p data-i18n-html="how.s3p">Sip coffee. Doomscroll. Touch grass. After exactly <strong>15 minutes</strong>, the next price is revealed.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <img src="step4.png" alt="" class="step-img" style="display:none;"
+
+             onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+
+             onerror="this.remove();">
+
+        <div class="step-icon-box">💰</div>
+        <h4 data-i18n="how.s4h">Win or earn</h4>
+        <p data-i18n-html="how.s4p">Winners split the loser pool. Losers gain <strong>permanent BNB dividends</strong>. Everyone wins. 🎉</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENOMICS -->
+<section id="tokenomics" class="coffer">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="tok.eyebrow">💎 The Coffer</span>
+      <h2 class="section-title" data-i18n-html="tok.title">Where does the <span class="honey">tax</span> go?</h2>
+      <svg class="squiggle" viewBox="0 0 280 16" preserveAspectRatio="none" style="max-width:280px; margin:8px auto 24px; color: var(--honey-deep);">
+        <path d="M2,8 Q35,2 68,8 T134,8 T200,8 T266,8" />
+      </svg>
+      <p class="section-lead" data-i18n="tok.lead">Every $DELPHI trade pays a small tax to FLAP. We split it three ways — fairly and forever.</p>
+    </div>
+
+    <div class="coffer-grid">
+      <div class="pie-wrap">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- 60% Loser Tribute (bubblegum) -->
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#FF7AC6" stroke-width="50"
+                  stroke-dasharray="263.89 439.82"/>
+          <!-- 40% Burn (honey) -->
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#FFC93C" stroke-width="50"
+                  stroke-dasharray="175.93 439.82" stroke-dashoffset="-263.89"/>
+          <!-- center circle (enlarged for CJK text) -->
+          <circle cx="100" cy="100" r="52" fill="white" stroke="#1F1452" stroke-width="4"/>
+          <!-- outer ring -->
+          <circle cx="100" cy="100" r="95" fill="none" stroke="#1F1452" stroke-width="4"/>
+          <circle cx="100" cy="100" r="55" fill="none" stroke="#1F1452" stroke-width="4"/>
+        </svg>
+        <div class="pie-center">
+          <div class="pie-center-emoji">🏺</div>
+          <div class="pie-center-label" data-i18n="tok.center">Each BNB</div>
+          <div class="pie-center-sub" data-i18n="tok.divided">divided thrice</div>
+        </div>
+      </div>
+
+      <div class="tokenomics-list">
+        <div class="tokenomics-row buyback">
+          <div class="tokenomics-pct">40%</div>
+          <div class="tokenomics-emoji">🔥</div>
+          <div class="tokenomics-info">
+            <h5 data-i18n="tok.r1h">Burn Forever</h5>
+            <p data-i18n="tok.r1p">BNB buys $DELPHI on PancakeSwap → sent to the dead address. Supply shrinks forever.</p>
+          </div>
+        </div>
+        <div class="tokenomics-row dividend">
+          <div class="tokenomics-pct">60%</div>
+          <div class="tokenomics-emoji">💝</div>
+          <div class="tokenomics-info">
+            <h5 data-i18n="tok.r2h">Loser Tribute</h5>
+            <p data-i18n="tok.r2p">BNB rewarded forever to those who lost. The more you sacrifice, the more you earn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIBUTE -->
+<section class="tribute">
+  <h2 data-i18n-html="tribute.h">Lost? <em>You still win!</em></h2>
+  <svg class="squiggle" viewBox="0 0 280 16" preserveAspectRatio="none" style="max-width:240px; margin:0 auto 28px; color: var(--honey);">
+    <path d="M2,8 Q35,2 68,8 T134,8 T200,8 T266,8" />
+  </svg>
+  <p class="tribute-lead" data-i18n-html="tribute.lead">
+    Every $DELPHI you lose adds weight to your <strong>Loss Ledger</strong>. As BNB flows in from FLAP, it's split among ledger holders. The more you've sacrificed, the bigger your slice. <strong>Nobody leaves empty-handed.</strong> 💜
+  </p>
+  <!-- Optional AI image: cute oracle character receiving BNB. Removed silently if absent. -->
+  <img src="tribute-char.png" alt=""
+       style="display:none; max-width:240px; width:100%; margin:0 auto 40px;"
+       onload="this.style.display='block';"
+       onerror="this.remove();">
+
+  <div class="tribute-flow">
+    <div class="flow-step">
+      <span class="flow-step-emoji">😢</span>
+      <div class="flow-step-label" data-i18n="trib.s1l">Step 1</div>
+      <h4 data-i18n="trib.s1h">Lose a round</h4>
+      <p data-i18n="trib.s1p">Don't worry. The oracle saw you bet bravely.</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <span class="flow-step-emoji">⚖️</span>
+      <div class="flow-step-label" data-i18n="trib.s2l">Step 2</div>
+      <h4 data-i18n="trib.s2h">Earn weight</h4>
+      <p data-i18n="trib.s2p">Your loss becomes permanent weight in the ledger. On-chain. Forever.</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+      <span class="flow-step-emoji">💰</span>
+      <div class="flow-step-label" data-i18n="trib.s3l">Step 3</div>
+      <h4 data-i18n="trib.s3h">Claim BNB forever</h4>
+      <p data-i18n="trib.s3p">60% of every FLAP tax flows to ledger holders. Claim BNB anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="faq.eyebrow">❓ Curious Cat</span>
+      <h2 class="section-title" data-i18n-html="faq.title">Questions? <span class="mint">We got you.</span></h2>
+      <svg class="squiggle" viewBox="0 0 280 16" preserveAspectRatio="none" style="max-width:280px; margin:8px auto 24px; color: var(--mint);">
+        <path d="M2,8 Q35,2 68,8 T134,8 T200,8 T266,8" />
+      </svg>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><span data-i18n="faq.q1">What price feed does DELPHI use?</span> <span class="faq-toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a1">We use the Chainlink BTC/USD oracle on BSC mainnet — the same battle-tested feed PancakeSwap Prediction relies on. Both lock price and reveal price are recorded with their on-chain roundIds, so the result is fully verifiable and impossible to game.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-i18n="faq.q2">Why 15 minutes?</span> <span class="faq-toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a2">Long enough that the result isn't just noise, short enough to be fun. 96 rounds per day means there's always something happening, but every round still has real signal in it.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-i18n="faq.q3">How exactly is the loser pool split?</span> <span class="faq-toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner" data-i18n-html="faq.a3">When you lose, your $DELPHI goes into the loser pool. We then split it: <strong>50% burned</strong> (sent to the dead address, deflationary), <strong>10% to dev treasury</strong>, <strong>40% to winners</strong> proportional to their stake. Tied rounds (rare!) refund everyone in full.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-i18n="faq.q4">How do loser dividends work?</span> <span class="faq-toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a4">Every $DELPHI you lose adds to your "loss weight" (currently 30% of your loss). 60% of the FLAP BNB tax is deposited into the dividend pool. You earn a share proportional to your weight relative to total weight. There's a 24-hour cooldown after your first loss before you can claim — anti-farming measure.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-i18n="faq.q5">Can I just bet both sides to farm dividends?</span> <span class="faq-toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a5">Theoretically, but it's expensive: a 2% bet fee, the burn from your losses, and a 24h cooldown all stack against you. You'd need a massive share of total weight to outearn organic players. Doable on paper, profitless in practice.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-i18n="faq.q6">What's the contract? Is it audited?</span> <span class="faq-toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner" data-i18n="faq.a6">The contract is fully open source on GitHub and the BscScan source is verified at launch. Audit by a reputable firm is queued before mainnet — link will be posted here, on Twitter, and in Telegram. Nothing about the game requires you to trust us.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="final-card">
+    <h2 data-i18n-html="final.h">Ready to ask<br>the oracle? 🔮</h2>
+    <p data-i18n-html="final.p">The next round starts in <strong id="finalCountdown">11:23</strong>. The oracle never sleeps.</p>
+    <div class="final-actions">
+      <a href="#" class="btn btn-pink" data-i18n="final.cta1">🚀 Buy $DELPHI on FLAP</a>
+      <a href="#" class="btn btn-ghost" data-i18n="final.cta2">📜 Read the Whitepaper</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">
+        <span class="logo-orb"></span>
+        DELPHI
+      </div>
+      <p data-i18n="footer.about">The cutest oracle on BNB Chain. 15-minute BTC predictions where losing pays you back in BNB. Built on FLAP, secured by Chainlink.</p>
+    </div>
+    <div class="footer-col">
+      <h6 data-i18n="footer.col1">The Temple</h6>
+      <a href="#play" data-i18n="nav.play">Live Game</a>
+      <a href="#how" data-i18n="nav.how">How it Works</a>
+      <a href="#tokenomics" data-i18n="nav.tok">Tokenomics</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h6 data-i18n="footer.col2">Resources</h6>
+      <a href="#" data-i18n="footer.r1">Smart Contract</a>
+      <a href="#" data-i18n="footer.r2">Whitepaper</a>
+      <a href="#" data-i18n="footer.r3">Audit Report</a>
+      <a href="#" data-i18n="footer.r4">FLAP Protocol</a>
+    </div>
+    <div class="footer-col">
+      <h6 data-i18n="footer.col3">Community</h6>
+      <a href="#">🐦 Twitter / X</a>
+      <a href="#">💬 Telegram</a>
+      <a href="#">🎮 Discord</a>
+      <a href="#">🐙 GitHub</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copy">© 2026 DELPHI Oracle · Built with 💜 on BNB Chain</span>
+    <span data-i18n="footer.disc">Not financial advice. Predictions are entertainment, not investment.</span>
+  </div>
+</footer>
+
+<script>
+  // ============ TRANSLATIONS ============
+  const I18N = {
+    en: {
+      'nav.play': 'Play', 'nav.how': 'How it Works', 'nav.tok': 'Tokenomics', 'nav.faq': 'FAQ', 'nav.connect': '🔮 Connect Wallet',
+      'hero.tag': 'LIVE ON BNB CHAIN · POWERED BY FLAP',
+      'hero.lead': 'The cutest oracle on BNB Chain. <span class="hl-purple">Predict if BTC goes up or down</span> in 15 minutes. Win? You take a slice of the loser pool. <span class="hl-pink">Lose? You still earn BNB forever</span> through our magical Loser Tribute. <span class="hl-honey">Nobody leaves empty-handed.</span> ✨',
+      'hero.cta1': '🎯 Start Predicting', 'hero.cta2': 'How does it work?',
+      'mascot.bubble': 'I see... up! 📈✨',
+      'stats.l1': 'Prophecies Made', 'stats.l2': 'BNB Paid Out', 'stats.l3': '$DELPHI Burned', 'stats.l4': 'Faithful Players',
+      'game.eyebrow': '🎮 Live Now', 'game.title': 'Place your <span class="grape">prophecy</span>',
+      'game.lead': 'A new round opens every 15 minutes. Stake $DELPHI, pick a side, wait for the reveal.',
+      'game.round': 'Round', 'game.live': 'LIVE', 'game.reveal_in': '⏰ Reveal in', 'game.closes': 'Round closes in 9:53',
+      'game.lock': '🔒 Lock Price', 'game.live_p': '📊 Live Price',
+      'game.up': '📈 BTC GOES UP', 'game.down': '📉 BTC GOES DOWN', 'game.payout': 'Payout', 'game.payout2': 'Payout',
+      'chart.lock': 'Lock', 'chart.live': 'Live',
+      'stats.eyebrow': 'Your dApp',
+      'stats.title': 'Your <span class="grape">prophecies</span>',
+      'stats.connectMsg': '🔮 Connect your wallet to track your prophecies, claim winnings, and earn BNB dividends.',
+      'stats.connectBtn': 'Connect Wallet',
+      'stats.balance': 'Balance',
+      'stats.weight': 'Loss Weight',
+      'stats.dividend': 'Claimable BNB',
+      'stats.claimDiv': 'Claim BNB Dividend',
+      'stats.claimAll': 'Claim All Winnings',
+      'stats.history': 'Your prophecy history',
+      'stats.noHistory': 'No bets yet — place your first prophecy above!',
+      'exec.meditating': 'The oracle is meditating...', 'exec.reveal': 'Reveal in', 'exec.anyone': 'Anyone can ring the bell when ready',
+      'exec.notyet': '⏳ Not yet', 'exec.ready': 'The oracle is ready! ⚡',
+      'exec.ready_sub': 'Ring the bell to settle the round and open the next prophecy. Anyone can call this — no permission needed.',
+      'exec.ring': '⚡ Ring the bell', 'exec.summoning': 'Summoning the oracle...',
+      'exec.settling': 'Settling round, distributing rewards, opening next prophecy on-chain.', 'exec.executing': 'Executing...',
+      'how.eyebrow': '📖 The Ritual', 'how.title': 'How does <span class="pink">DELPHI</span> work?',
+      'how.lead': 'Four simple steps. No PhDs in finance required. Even your grandma can do it. 👵',
+      'how.s1h': 'Pick a side', 'how.s1p': 'Stake your <strong>$DELPHI</strong> on whether BTC goes UP or DOWN. Bets close 90s before the reveal.',
+      'how.s2h': 'Price locks', 'how.s2p': 'The <strong>Chainlink Oracle</strong> snapshots BTC\'s price on-chain. The bet is sealed forever.',
+      'how.s3h': 'Wait 15 min', 'how.s3p': 'Sip coffee. Doomscroll. Touch grass. After exactly <strong>15 minutes</strong>, the next price is revealed.',
+      'how.s4h': 'Win or earn', 'how.s4p': 'Winners split the loser pool. Losers gain <strong>permanent BNB dividends</strong>. Everyone wins. 🎉',
+      'tok.eyebrow': '💎 The Coffer', 'tok.title': 'Where does the <span class="honey">tax</span> go?',
+      'tok.lead': 'Every $DELPHI trade pays a small tax to FLAP. We split it three ways — fairly and forever.',
+      'tok.center': 'Each BNB', 'tok.divided': 'divided thrice',
+      'tok.r1h': 'Burn Forever', 'tok.r1p': 'BNB buys $DELPHI on PancakeSwap → sent to the dead address. Supply shrinks forever.',
+      'tok.r2h': 'Loser Tribute', 'tok.r2p': 'BNB rewarded forever to those who lost. The more you sacrifice, the more you earn.',
+      'tok.r3h': 'Loser Tribute', 'tok.r3p': 'BNB rewarded forever to those who lost. The more you sacrifice, the more you earn.',
+      'tribute.h': 'Lost? <em>You still win!</em>',
+      'tribute.lead': 'Every $DELPHI you lose adds weight to your <strong>Loss Ledger</strong>. As BNB flows in from FLAP, it\'s split among ledger holders. The more you\'ve sacrificed, the bigger your slice. <strong>Nobody leaves empty-handed.</strong> 💜',
+      'trib.s1l': 'Step 1', 'trib.s1h': 'Lose a round', 'trib.s1p': 'Don\'t worry. The oracle saw you bet bravely.',
+      'trib.s2l': 'Step 2', 'trib.s2h': 'Earn weight', 'trib.s2p': 'Your loss becomes permanent weight in the ledger. On-chain. Forever.',
+      'trib.s3l': 'Step 3', 'trib.s3h': 'Claim BNB forever', 'trib.s3p': '60% of every FLAP tax flows to ledger holders. Claim BNB anytime.',
+      'faq.eyebrow': '❓ Curious Cat', 'faq.title': 'Questions? <span class="mint">We got you.</span>',
+      'faq.q1': 'What price feed does DELPHI use?',
+      'faq.a1': 'We use the Chainlink BTC/USD oracle on BSC mainnet — the same battle-tested feed PancakeSwap Prediction relies on. Both lock price and reveal price are recorded with their on-chain roundIds, so the result is fully verifiable and impossible to game.',
+      'faq.q2': 'Why 15 minutes?',
+      'faq.a2': 'Long enough that the result isn\'t just noise, short enough to be fun. 96 rounds per day means there\'s always something happening, but every round still has real signal in it.',
+      'faq.q3': 'How exactly is the loser pool split?',
+      'faq.a3': 'When you lose, your $DELPHI goes into the loser pool. We then split it: <strong>50% burned</strong> (sent to the dead address, deflationary), <strong>10% to dev treasury</strong>, <strong>40% to winners</strong> proportional to their stake. Tied rounds (rare!) refund everyone in full.',
+      'faq.q4': 'How do loser dividends work?',
+      'faq.a4': 'Every $DELPHI you lose adds to your "loss weight" (currently 30% of your loss). 60% of the FLAP BNB tax is deposited into the dividend pool. You earn a share proportional to your weight relative to total weight. There\'s a 24-hour cooldown after your first loss before you can claim — anti-farming measure.',
+      'faq.q5': 'Can I just bet both sides to farm dividends?',
+      'faq.a5': 'Theoretically, but it\'s expensive: a 2% bet fee, the burn from your losses, and a 24h cooldown all stack against you. You\'d need a massive share of total weight to outearn organic players. Doable on paper, profitless in practice.',
+      'faq.q6': 'What\'s the contract? Is it audited?',
+      'faq.a6': 'The contract is fully open source on GitHub and the BscScan source is verified at launch. Audit by a reputable firm is queued before mainnet — link will be posted here, on Twitter, and in Telegram. Nothing about the game requires you to trust us.',
+      'final.h': 'Ready to ask<br>the oracle? 🔮',
+      'final.p': 'The next round starts in <strong id="finalCountdown">11:23</strong>. The oracle never sleeps.',
+      'final.cta1': '🚀 Buy $DELPHI on FLAP', 'final.cta2': '📜 Read the Whitepaper',
+      'footer.about': 'The cutest oracle on BNB Chain. 15-minute BTC predictions where losing pays you back in BNB. Built on FLAP, secured by Chainlink.',
+      'footer.col1': 'The Temple', 'footer.col2': 'Resources', 'footer.col3': 'Community',
+      'footer.r1': 'Smart Contract', 'footer.r2': 'Whitepaper', 'footer.r3': 'Audit Report', 'footer.r4': 'FLAP Protocol',
+      'footer.copy': '© 2026 DELPHI Oracle · Built with 💜 on BNB Chain',
+      'footer.disc': 'Not financial advice. Predictions are entertainment, not investment.',
+    },
+    zh: {
+      'nav.play': '玩', 'nav.how': '玩法', 'nav.tok': '代币经济', 'nav.faq': '常见问题', 'nav.connect': '🔮 连接钱包',
+      'hero.tag': 'BNB 链上线 · 由 FLAP 驱动',
+      'hero.lead': 'BNB 链上最可爱的神谕。<span class="hl-purple">预测 15 分钟后 BTC 涨还是跌</span>。猜对？分一杯输家池的羹。<span class="hl-pink">猜错？你照样永久领 BNB</span>，靠的是我们的 Loser Tribute 神奇机制。<span class="hl-honey">没人空手而归。</span>✨',
+      'hero.cta1': '🎯 开始预测', 'hero.cta2': '它怎么玩?',
+      'mascot.bubble': '我看到... 涨! 📈✨',
+      'stats.l1': '预言总数', 'stats.l2': 'BNB 已发放', 'stats.l3': '$DELPHI 已销毁', 'stats.l4': '虔诚玩家',
+      'game.eyebrow': '🎮 正在进行', 'game.title': '下你的 <span class="grape">预言</span>',
+      'game.lead': '每 15 分钟开一轮新局。质押 $DELPHI，选边，等开奖。',
+      'game.round': '第', 'game.live': '直播中', 'game.reveal_in': '⏰ 开奖倒计时', 'game.closes': '本轮 9:53 后封盘',
+      'game.lock': '🔒 锁定价', 'game.live_p': '📊 实时价',
+      'game.up': '📈 BTC 上涨', 'game.down': '📉 BTC 下跌', 'game.payout': '赔率', 'game.payout2': '赔率',
+      'chart.lock': '锁定', 'chart.live': '实时',
+      'stats.eyebrow': '我的 dApp',
+      'stats.title': '我的 <span class="grape">预言</span>',
+      'stats.connectMsg': '🔮 连接钱包追踪你的预言、领取奖励、赚取 BNB 分红。',
+      'stats.connectBtn': '连接钱包',
+      'stats.balance': '余额',
+      'stats.weight': '损失权重',
+      'stats.dividend': '可领 BNB',
+      'stats.claimDiv': '领取 BNB 分红',
+      'stats.claimAll': '领取所有奖励',
+      'stats.history': '我的预言记录',
+      'stats.noHistory': '还没下注 — 上面下你的第一个预言吧！',
+      'exec.meditating': '神谕正在冥想...', 'exec.reveal': '开奖倒计时', 'exec.anyone': '准备好后任何人都能摇铃唤醒',
+      'exec.notyet': '⏳ 时辰未到', 'exec.ready': '神谕已准备就绪! ⚡',
+      'exec.ready_sub': '摇响铃铛结算本轮、开启下一轮预言。任何人都可调用 — 无需许可。',
+      'exec.ring': '⚡ 摇铃唤醒', 'exec.summoning': '正在唤醒神谕...',
+      'exec.settling': '正在结算本轮、分发奖励、链上开启新一轮。', 'exec.executing': '执行中...',
+      'how.eyebrow': '📖 仪式流程', 'how.title': '<span class="pink">DELPHI</span> 怎么玩?',
+      'how.lead': '四个简单步骤。不需要金融博士学位。你奶奶都会。👵',
+      'how.s1h': '选一边', 'how.s1p': '把 <strong>$DELPHI</strong> 押在 BTC 涨或跌。开奖前 90 秒封盘。',
+      'how.s2h': '锁定价格', 'how.s2p': '<strong>Chainlink 预言机</strong>把 BTC 价格快照上链。一锤定音。',
+      'how.s3h': '等 15 分钟', 'how.s3p': '喝杯咖啡。刷下抖音。摸摸草地。整整 <strong>15 分钟</strong>后，新价格揭晓。',
+      'how.s4h': '赢或赚', 'how.s4p': '赢家瓜分输家池。输家获得 <strong>永久 BNB 分红</strong>。皆大欢喜。🎉',
+      'tok.eyebrow': '💎 金库', 'tok.title': '<span class="honey">税</span> 都去哪了?',
+      'tok.lead': '每笔 $DELPHI 交易都向 FLAP 缴一点税。我们三方分配 — 公平、永远。',
+      'tok.center': '每笔 BNB', 'tok.divided': '三分而入',
+      'tok.r1h': '永久销毁', 'tok.r1p': 'BNB 在 PancakeSwap 买入 $DELPHI → 直接打入黑洞地址。供应量永久缩水。',
+      'tok.r2h': '输家祭品', 'tok.r2p': 'BNB 永久奖励给输家。你献祭越多，分到越多。',
+      'tok.r3h': '输家祭品', 'tok.r3p': 'BNB 永久奖励给输家。你献祭越多，分到越多。',
+      'tribute.h': '输了? <em>你照样赢!</em>',
+      'tribute.lead': '你输掉的每一颗 $DELPHI 都为你的 <strong>损失账本</strong> 增加权重。FLAP 的 BNB 流入时，按权重分给账本持有者。献祭越多，分得越多。<strong>没人空手而归。</strong>💜',
+      'trib.s1l': '第一步', 'trib.s1h': '输掉一轮', 'trib.s1p': '别担心。神谕看见你勇敢下注了。',
+      'trib.s2l': '第二步', 'trib.s2h': '获得权重', 'trib.s2p': '你的损失变成账本里的永久权重。链上记录。永远存在。',
+      'trib.s3l': '第三步', 'trib.s3h': '永远领 BNB', 'trib.s3p': 'FLAP 每笔税的 60% 流向账本持有者。随时可领。',
+      'faq.eyebrow': '❓ 好奇宝宝', 'faq.title': '有问题? <span class="mint">我们都答了。</span>',
+      'faq.q1': 'DELPHI 用什么价格源?',
+      'faq.a1': '我们用 BSC 主网的 Chainlink BTC/USD 预言机 — 跟 PancakeSwap Prediction 一样的、久经考验的喂价。锁定价和开奖价都连同链上 roundId 一起记录，结果完全可验证、无法被操纵。',
+      'faq.q2': '为什么是 15 分钟?',
+      'faq.a2': '足够长，结果不只是噪音；又够短，玩起来过瘾。一天 96 轮，永远有事发生，每一轮又都有真实的信号在里面。',
+      'faq.q3': '输家池具体怎么分?',
+      'faq.a3': '当你输掉时，你的 $DELPHI 进入输家池。我们这样分: <strong>50% 销毁</strong>（送黑洞地址，通缩），<strong>10% 进开发金库</strong>，<strong>40% 给赢家</strong>按下注比例分。平局（罕见!）全额退款给所有人。',
+      'faq.q4': '输家分红怎么运作?',
+      'faq.a4': '你输掉的每一颗 $DELPHI 加入你的"损失权重"（当前为损失的 30%）。FLAP BNB 税的 60% 进分红池。你按你的权重占总权重的比例领取。第一次损失后有 24 小时冷却期才能领 — 防刷机制。',
+      'faq.q5': '我能两边都押刷分红吗?',
+      'faq.a5': '理论上可以，但成本不低: 2% 下注费、损失中的销毁部分、24 小时冷却期都在跟你作对。你需要总权重的极大份额才能跑赢真实玩家。纸面可行，实战赔本。',
+      'faq.q6': '合约在哪? 审计了吗?',
+      'faq.a6': '合约在 GitHub 全开源，上线时 BscScan 源码已验证。主网前会有知名审计机构的审计报告，链接会贴这里、推特、Telegram。本游戏完全不需要你信任我们。',
+      'final.h': '准备好<br>问神谕了吗? 🔮',
+      'final.p': '下一轮 <strong id="finalCountdown">11:23</strong> 后开始。神谕永不眠。',
+      'final.cta1': '🚀 在 FLAP 上买 $DELPHI', 'final.cta2': '📜 阅读白皮书',
+      'footer.about': 'BNB 链上最可爱的神谕。15 分钟 BTC 预测游戏，输家也能领 BNB 回血。建于 FLAP，由 Chainlink 守护。',
+      'footer.col1': '神庙', 'footer.col2': '资源', 'footer.col3': '社区',
+      'footer.r1': '智能合约', 'footer.r2': '白皮书', 'footer.r3': '审计报告', 'footer.r4': 'FLAP 协议',
+      'footer.copy': '© 2026 DELPHI 神谕 · 在 BNB 链上用 💜 打造',
+      'footer.disc': '不构成投资建议。预测纯属娱乐，非投资。',
+    },
+    ko: {
+      'nav.play': '플레이', 'nav.how': '작동 방식', 'nav.tok': '토크노믹스', 'nav.faq': 'FAQ', 'nav.connect': '🔮 지갑 연결',
+      'hero.tag': 'BNB 체인에서 라이브 · FLAP 기반',
+      'hero.lead': 'BNB 체인에서 가장 귀여운 신탁. <span class="hl-purple">15분 뒤 BTC가 오를지 내릴지 예측</span>하세요. 맞히면? 패자 풀의 한 조각이 당신 것. <span class="hl-pink">틀려도 BNB는 영원히 받습니다</span>, 마법 같은 Loser Tribute 시스템 덕분에. <span class="hl-honey">아무도 빈손으로 떠나지 않아요.</span> ✨',
+      'hero.cta1': '🎯 예측 시작', 'hero.cta2': '어떻게 작동하나요?',
+      'mascot.bubble': '보여요... 상승! 📈✨',
+      'stats.l1': '예언 총수', 'stats.l2': 'BNB 지급액', 'stats.l3': '$DELPHI 소각', 'stats.l4': '충실한 플레이어',
+      'game.eyebrow': '🎮 진행 중', 'game.title': '<span class="grape">예언</span>을 걸어주세요',
+      'game.lead': '15분마다 새 라운드가 열립니다. $DELPHI 스테이킹, 한 쪽 선택, 결과 대기.',
+      'game.round': '라운드', 'game.live': '라이브', 'game.reveal_in': '⏰ 결과까지', 'game.closes': '베팅 9:53 후 마감',
+      'game.lock': '🔒 락 가격', 'game.live_p': '📊 실시간 가격',
+      'game.up': '📈 BTC 상승', 'game.down': '📉 BTC 하락', 'game.payout': '배당', 'game.payout2': '배당',
+      'chart.lock': '락', 'chart.live': '실시간',
+      'stats.eyebrow': '내 dApp',
+      'stats.title': '내 <span class="grape">예언</span>',
+      'stats.connectMsg': '🔮 지갑을 연결해 예언을 추적하고, 보상을 청구하고, BNB 배당을 받으세요.',
+      'stats.connectBtn': '지갑 연결',
+      'stats.balance': '잔액',
+      'stats.weight': '손실 가중치',
+      'stats.dividend': '청구 가능 BNB',
+      'stats.claimDiv': 'BNB 배당 청구',
+      'stats.claimAll': '모든 보상 청구',
+      'stats.history': '예언 기록',
+      'stats.noHistory': '아직 베팅 없음 — 위에서 첫 예언을 시작하세요!',
+      'exec.meditating': '신탁이 명상 중...', 'exec.reveal': '결과까지', 'exec.anyone': '준비되면 누구나 종을 울릴 수 있어요',
+      'exec.notyet': '⏳ 아직 아닙니다', 'exec.ready': '신탁이 준비되었습니다! ⚡',
+      'exec.ready_sub': '종을 울려 라운드를 정산하고 다음 예언을 여세요. 누구나 호출 가능 — 권한 불필요.',
+      'exec.ring': '⚡ 종을 울리기', 'exec.summoning': '신탁을 소환 중...',
+      'exec.settling': '라운드 정산, 보상 분배, 다음 예언 온체인 시작 중.', 'exec.executing': '실행 중...',
+      'how.eyebrow': '📖 의식', 'how.title': '<span class="pink">DELPHI</span>는 어떻게 작동하나요?',
+      'how.lead': '간단한 4단계. 금융 박사학위 필요 없음. 할머니도 가능해요. 👵',
+      'how.s1h': '한 쪽 선택', 'how.s1p': '<strong>$DELPHI</strong>를 BTC 상승/하락에 베팅. 결과 90초 전 베팅 마감.',
+      'how.s2h': '가격 잠금', 'how.s2p': '<strong>Chainlink 오라클</strong>이 BTC 가격을 온체인에 스냅샷. 베팅이 영원히 봉인됩니다.',
+      'how.s3h': '15분 대기', 'how.s3p': '커피 한 잔. SNS 스크롤. 산책. 정확히 <strong>15분</strong> 뒤 다음 가격이 공개됩니다.',
+      'how.s4h': '승리 또는 적립', 'how.s4p': '승자는 패자 풀을 나눕니다. 패자는 <strong>영구 BNB 배당</strong>을 받아요. 모두 승리. 🎉',
+      'tok.eyebrow': '💎 보고', 'tok.title': '<span class="honey">세금</span>은 어디로 가나요?',
+      'tok.lead': '모든 $DELPHI 거래는 FLAP에 작은 세금을 냅니다. 셋으로 나눕니다 — 공정하게, 영원히.',
+      'tok.center': '모든 BNB', 'tok.divided': '셋으로 나뉨',
+      'tok.r1h': '영원한 소각', 'tok.r1p': 'BNB로 PancakeSwap에서 $DELPHI 매입 → 데드 주소로 영구 전송. 공급량은 영원히 줄어듭니다.',
+      'tok.r2h': '패자 트리뷰트', 'tok.r2p': '패자에게 영구히 BNB 보상. 더 많이 희생할수록 더 많이 받아요.',
+      'tok.r3h': '패자 트리뷰트', 'tok.r3p': '패자에게 영구히 BNB 보상. 더 많이 희생할수록 더 많이 받아요.',
+      'tribute.h': '졌나요? <em>그래도 이긴 거예요!</em>',
+      'tribute.lead': '잃은 $DELPHI는 모두 당신의 <strong>손실 원장</strong>에 가중치를 더합니다. FLAP에서 BNB가 들어오면 원장 보유자들에게 분배. 더 많이 희생할수록 더 큰 몫. <strong>아무도 빈손으로 떠나지 않아요.</strong> 💜',
+      'trib.s1l': '1단계', 'trib.s1h': '한 라운드 패배', 'trib.s1p': '걱정 마세요. 신탁이 당신의 용기를 봤어요.',
+      'trib.s2l': '2단계', 'trib.s2h': '가중치 획득', 'trib.s2p': '손실이 원장의 영구 가중치가 됩니다. 온체인. 영원히.',
+      'trib.s3l': '3단계', 'trib.s3h': '영원히 BNB 청구', 'trib.s3p': '모든 FLAP 세금의 60%가 원장 보유자에게. 언제든 청구.',
+      'faq.eyebrow': '❓ 호기심 많은 고양이', 'faq.title': '질문 있나요? <span class="mint">답해 드릴게요.</span>',
+      'faq.q1': 'DELPHI는 어떤 가격 피드를 사용하나요?',
+      'faq.a1': 'BSC 메인넷의 Chainlink BTC/USD 오라클을 사용합니다 — PancakeSwap Prediction이 의존하는 검증된 피드와 동일. 락 가격과 공개 가격 모두 온체인 roundId와 함께 기록되어 결과는 완전히 검증 가능하고 조작 불가능합니다.',
+      'faq.q2': '왜 15분인가요?',
+      'faq.a2': '결과가 단순한 노이즈가 아닐 만큼 길고, 재밌을 만큼 짧아요. 하루 96라운드라 항상 뭔가 일어나지만 매 라운드에 진짜 시그널이 있습니다.',
+      'faq.q3': '패자 풀은 정확히 어떻게 나뉘나요?',
+      'faq.a3': '패배 시 $DELPHI는 패자 풀로 갑니다. 그 후: <strong>50% 소각</strong>(데드 주소, 디플레이션), <strong>10% 개발 트레저리</strong>, <strong>40% 승자에게</strong> 베팅 비율로 분배. 동률 라운드(드물어요!)는 모두에게 전액 환불.',
+      'faq.q4': '패자 배당은 어떻게 작동하나요?',
+      'faq.a4': '잃는 $DELPHI마다 "손실 가중치"(현재 손실의 30%)에 추가됩니다. FLAP BNB 세금의 60%가 배당 풀에 입금. 전체 가중치 대비 자신의 가중치 비율로 받습니다. 첫 손실 후 24시간 쿨다운 — 어뷰징 방지.',
+      'faq.q5': '양쪽 다 베팅해서 배당 파밍할 수 있나요?',
+      'faq.a5': '이론적으로는, 하지만 비싸요: 2% 베팅 수수료, 손실 소각, 24시간 쿨다운이 모두 불리하게 작용. 진짜 플레이어보다 더 벌려면 전체 가중치의 엄청난 비율이 필요. 이론적 가능, 실전 적자.',
+      'faq.q6': '컨트랙트는요? 감사받았나요?',
+      'faq.a6': '컨트랙트는 GitHub 완전 오픈소스, 출시 시 BscScan에서 소스 검증됩니다. 메인넷 전에 평판 좋은 회사의 감사 예정 — 링크는 여기, 트위터, 텔레그램에 게시. 우리를 신뢰할 필요가 전혀 없습니다.',
+      'final.h': '신탁에게<br>물어볼 준비됐나요? 🔮',
+      'final.p': '다음 라운드는 <strong id="finalCountdown">11:23</strong> 뒤 시작. 신탁은 잠들지 않아요.',
+      'final.cta1': '🚀 FLAP에서 $DELPHI 구매', 'final.cta2': '📜 백서 읽기',
+      'footer.about': 'BNB 체인에서 가장 귀여운 신탁. 15분 BTC 예측, 패배해도 BNB로 돌려받습니다. FLAP 위에 구축, Chainlink로 보호.',
+      'footer.col1': '신전', 'footer.col2': '자료', 'footer.col3': '커뮤니티',
+      'footer.r1': '스마트 컨트랙트', 'footer.r2': '백서', 'footer.r3': '감사 보고서', 'footer.r4': 'FLAP 프로토콜',
+      'footer.copy': '© 2026 DELPHI Oracle · BNB 체인에서 💜로 제작',
+      'footer.disc': '투자 조언 아님. 예측은 엔터테인먼트이며 투자가 아닙니다.',
+    },
+    id: {
+      'nav.play': 'Main', 'nav.how': 'Cara Kerja', 'nav.tok': 'Tokenomics', 'nav.faq': 'FAQ', 'nav.connect': '🔮 Hubungkan Dompet',
+      'hero.tag': 'LIVE DI BNB CHAIN · DIDUKUNG FLAP',
+      'hero.lead': 'Oracle paling lucu di BNB Chain. <span class="hl-purple">Tebak apakah BTC naik atau turun</span> dalam 15 menit. Menang? Kamu dapat potongan dari pool pecundang. <span class="hl-pink">Kalah? Kamu tetap dapat BNB selamanya</span> lewat sistem Loser Tribute kami yang ajaib. <span class="hl-honey">Tidak ada yang pulang dengan tangan kosong.</span> ✨',
+      'hero.cta1': '🎯 Mulai Tebak', 'hero.cta2': 'Bagaimana cara kerjanya?',
+      'mascot.bubble': 'Aku lihat... naik! 📈✨',
+      'stats.l1': 'Ramalan Dibuat', 'stats.l2': 'BNB Dibayarkan', 'stats.l3': '$DELPHI Dibakar', 'stats.l4': 'Pemain Setia',
+      'game.eyebrow': '🎮 Sedang Berlangsung', 'game.title': 'Pasang <span class="grape">ramalan</span> kamu',
+      'game.lead': 'Ronde baru dibuka tiap 15 menit. Stake $DELPHI, pilih sisi, tunggu hasil.',
+      'game.round': 'Ronde', 'game.live': 'LIVE', 'game.reveal_in': '⏰ Hasil dalam', 'game.closes': 'Ronde tutup dalam 9:53',
+      'game.lock': '🔒 Harga Kunci', 'game.live_p': '📊 Harga Live',
+      'game.up': '📈 BTC NAIK', 'game.down': '📉 BTC TURUN', 'game.payout': 'Payout', 'game.payout2': 'Payout',
+      'chart.lock': 'Kunci', 'chart.live': 'Live',
+      'stats.eyebrow': 'dApp Saya',
+      'stats.title': '<span class="grape">Ramalan</span> Saya',
+      'stats.connectMsg': '🔮 Hubungkan dompet untuk melacak ramalan, klaim kemenangan, dan dapatkan dividen BNB.',
+      'stats.connectBtn': 'Hubungkan Dompet',
+      'stats.balance': 'Saldo',
+      'stats.weight': 'Bobot Kerugian',
+      'stats.dividend': 'BNB Tersedia',
+      'stats.claimDiv': 'Klaim Dividen BNB',
+      'stats.claimAll': 'Klaim Semua Kemenangan',
+      'stats.history': 'Riwayat ramalan',
+      'stats.noHistory': 'Belum ada taruhan — pasang ramalan pertama di atas!',
+      'exec.meditating': 'Oracle sedang bermeditasi...', 'exec.reveal': 'Hasil dalam', 'exec.anyone': 'Siapa pun bisa membunyikan lonceng saat siap',
+      'exec.notyet': '⏳ Belum waktunya', 'exec.ready': 'Oracle sudah siap! ⚡',
+      'exec.ready_sub': 'Bunyikan lonceng untuk menyelesaikan ronde dan membuka ramalan berikutnya. Siapa pun bisa memanggil — tanpa izin.',
+      'exec.ring': '⚡ Bunyikan lonceng', 'exec.summoning': 'Memanggil oracle...',
+      'exec.settling': 'Menyelesaikan ronde, membagikan hadiah, membuka ramalan berikutnya on-chain.', 'exec.executing': 'Mengeksekusi...',
+      'how.eyebrow': '📖 Ritual', 'how.title': 'Bagaimana <span class="pink">DELPHI</span> bekerja?',
+      'how.lead': 'Empat langkah sederhana. Tidak perlu PhD keuangan. Nenekmu juga bisa. 👵',
+      'how.s1h': 'Pilih sisi', 'how.s1p': 'Stake <strong>$DELPHI</strong> kamu pada BTC NAIK atau TURUN. Tutup taruhan 90 detik sebelum hasil.',
+      'how.s2h': 'Harga terkunci', 'how.s2p': '<strong>Chainlink Oracle</strong> mengabadikan harga BTC on-chain. Taruhan tersegel selamanya.',
+      'how.s3h': 'Tunggu 15 menit', 'how.s3p': 'Ngopi dulu. Scroll medsos. Sentuh rumput. Tepat <strong>15 menit</strong> kemudian, harga berikutnya diungkap.',
+      'how.s4h': 'Menang atau dapat', 'how.s4p': 'Pemenang membagi pool pecundang. Pecundang dapat <strong>dividen BNB permanen</strong>. Semua menang. 🎉',
+      'tok.eyebrow': '💎 Brankas', 'tok.title': 'Ke mana <span class="honey">pajak</span> mengalir?',
+      'tok.lead': 'Setiap transaksi $DELPHI bayar pajak kecil ke FLAP. Kami bagi tiga — adil dan selamanya.',
+      'tok.center': 'Setiap BNB', 'tok.divided': 'dibagi tiga',
+      'tok.r1h': 'Bakar Selamanya', 'tok.r1p': 'BNB beli $DELPHI di PancakeSwap → kirim ke alamat mati selamanya. Suplai terus menyusut.',
+      'tok.r2h': 'Tribute Pecundang', 'tok.r2p': 'BNB diberikan selamanya kepada yang kalah. Makin banyak korban, makin banyak hasil.',
+      'tok.r3h': 'Tribute Pecundang', 'tok.r3p': 'BNB diberikan selamanya kepada yang kalah. Makin banyak korban, makin banyak hasil.',
+      'tribute.h': 'Kalah? <em>Kamu tetap menang!</em>',
+      'tribute.lead': 'Setiap $DELPHI yang kamu hilangkan menambah bobot ke <strong>Buku Kerugian</strong> kamu. Saat BNB mengalir dari FLAP, ia dibagi ke pemilik buku. Makin banyak pengorbanan, makin besar bagian. <strong>Tidak ada yang pulang dengan tangan kosong.</strong> 💜',
+      'trib.s1l': 'Langkah 1', 'trib.s1h': 'Kalah ronde', 'trib.s1p': 'Tenang. Oracle melihat kamu bertaruh dengan berani.',
+      'trib.s2l': 'Langkah 2', 'trib.s2h': 'Dapat bobot', 'trib.s2p': 'Kerugianmu jadi bobot permanen di buku. On-chain. Selamanya.',
+      'trib.s3l': 'Langkah 3', 'trib.s3h': 'Klaim BNB selamanya', 'trib.s3p': '60% dari setiap pajak FLAP mengalir ke pemilik buku. Klaim BNB kapan saja.',
+      'faq.eyebrow': '❓ Penasaran', 'faq.title': 'Punya pertanyaan? <span class="mint">Kami punya jawabannya.</span>',
+      'faq.q1': 'Feed harga apa yang DELPHI gunakan?',
+      'faq.a1': 'Kami pakai oracle Chainlink BTC/USD di mainnet BSC — feed teruji yang sama dipakai PancakeSwap Prediction. Harga kunci dan harga reveal dicatat dengan roundId on-chain, jadi hasilnya bisa diverifikasi penuh dan tidak bisa diakali.',
+      'faq.q2': 'Kenapa 15 menit?',
+      'faq.a2': 'Cukup lama agar hasilnya bukan sekadar noise, cukup pendek agar seru. 96 ronde per hari berarti selalu ada yang terjadi, tapi tiap ronde tetap punya sinyal nyata.',
+      'faq.q3': 'Bagaimana persisnya pool pecundang dibagi?',
+      'faq.a3': 'Saat kalah, $DELPHI kamu masuk pool pecundang. Lalu kami bagi: <strong>50% dibakar</strong> (kirim ke alamat mati, deflasi), <strong>10% ke treasury dev</strong>, <strong>40% ke pemenang</strong> proporsional ke taruhan. Ronde seri (langka!) refund penuh ke semua.',
+      'faq.q4': 'Bagaimana dividen pecundang bekerja?',
+      'faq.a4': 'Setiap $DELPHI yang kamu hilangkan menambah "bobot kerugian" (saat ini 30% dari kerugian). 60% pajak BNB FLAP masuk pool dividen. Kamu dapat bagian proporsional terhadap total bobot. Ada cooldown 24 jam setelah kerugian pertama sebelum bisa klaim — anti-farming.',
+      'faq.q5': 'Bisa taruhan dua sisi untuk farming dividen?',
+      'faq.a5': 'Secara teori bisa, tapi mahal: bet fee 2%, burn dari kerugian, dan cooldown 24 jam menumpuk melawanmu. Kamu butuh share bobot besar untuk mengalahkan pemain organik. Mungkin di atas kertas, rugi di praktik.',
+      'faq.q6': 'Kontraknya bagaimana? Sudah diaudit?',
+      'faq.a6': 'Kontrak open source penuh di GitHub dan source BscScan diverifikasi saat launch. Audit oleh firma reputable antri sebelum mainnet — link akan diposting di sini, Twitter, dan Telegram. Tidak perlu mempercayai kami untuk apa pun.',
+      'final.h': 'Siap bertanya<br>pada oracle? 🔮',
+      'final.p': 'Ronde berikutnya mulai dalam <strong id="finalCountdown">11:23</strong>. Oracle tidak pernah tidur.',
+      'final.cta1': '🚀 Beli $DELPHI di FLAP', 'final.cta2': '📜 Baca Whitepaper',
+      'footer.about': 'Oracle paling lucu di BNB Chain. Prediksi BTC 15 menit dengan kalah dibayar BNB. Dibangun di FLAP, diamankan Chainlink.',
+      'footer.col1': 'Kuil', 'footer.col2': 'Sumber Daya', 'footer.col3': 'Komunitas',
+      'footer.r1': 'Smart Contract', 'footer.r2': 'Whitepaper', 'footer.r3': 'Laporan Audit', 'footer.r4': 'Protokol FLAP',
+      'footer.copy': '© 2026 DELPHI Oracle · Dibangun dengan 💜 di BNB Chain',
+      'footer.disc': 'Bukan saran finansial. Prediksi adalah hiburan, bukan investasi.',
+    },
+  };
+
+  const LANG_LABELS = { en: 'EN', zh: '中文', ko: '한국어', id: 'ID' };
+
+  let currentLang = 'en';
+
+  function detectLang() {
+    const stored = localStorage.getItem('delphi_lang');
+    if (stored && I18N[stored]) return stored;
+    const nav = (navigator.language || 'en').toLowerCase();
+    if (nav.startsWith('zh')) return 'zh';
+    if (nav.startsWith('ko')) return 'ko';
+    if (nav.startsWith('id') || nav.startsWith('ms')) return 'id';
+    return 'en';
+  }
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = 'en';
+    currentLang = lang;
+    localStorage.setItem('delphi_lang', lang);
+    document.documentElement.lang = lang;
+
+    const dict = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    // Refresh dynamic strings (execute strip & countdowns reattach IDs)
+    document.getElementById('langCurrent').textContent = LANG_LABELS[lang];
+    document.querySelectorAll('.lang-menu button').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    // Re-render execute strip in current state's translation
+    setExecuteState(executeState, true);
+  }
+
+  // Language switcher UI
+  const switcher = document.getElementById('langSwitcher');
+  document.getElementById('langBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    switcher.classList.toggle('open');
+  });
+  document.querySelectorAll('.lang-menu button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLang(btn.dataset.lang);
+      switcher.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', () => switcher.classList.remove('open'));
+
+  function t(key) { return I18N[currentLang][key] ?? I18N.en[key] ?? key; }
+
+  // ============ Round state machine ============
+  let seconds = 11 * 60 + 23;
+  let executeState = 'counting'; // counting | ready | executing
+  let roundNum = 1247;
+
+  const $ = id => document.getElementById(id);
+
+  function fmt(s) {
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function setExecuteState(state, langSwitch = false) {
+    if (!langSwitch) executeState = state;
+    const wrap = $('gameExecute');
+    const btn = $('executeBtn');
+    wrap.classList.remove('ready', 'executing');
+
+    if (executeState === 'counting') {
+      $('executeIcon').textContent = '🛎️';
+      $('executeText').textContent = t('exec.meditating');
+      $('executeSub').innerHTML = t('exec.reveal') + ' <span id="executeTime">' + fmt(seconds) + '</span> · ' + t('exec.anyone');
+      $('executeLabel').textContent = t('exec.notyet');
+      btn.disabled = true;
+    } else if (executeState === 'ready') {
+      wrap.classList.add('ready');
+      $('executeIcon').textContent = '🛎️';
+      $('executeText').textContent = t('exec.ready');
+      $('executeSub').textContent = t('exec.ready_sub');
+      $('executeLabel').textContent = t('exec.ring');
+      btn.disabled = false;
+    } else if (executeState === 'executing') {
+      wrap.classList.add('executing');
+      $('executeIcon').textContent = '✨';
+      $('executeText').textContent = t('exec.summoning');
+      $('executeSub').textContent = t('exec.settling');
+      $('executeLabel').innerHTML = '<span class="execute-spinner"></span> ' + t('exec.executing');
+      btn.disabled = true;
+    }
+  }
+
+  function updateCountdown() {
+    if (executeState !== 'counting') return;
+    if (seconds > 0) {
+      seconds--;
+      const txt = fmt(seconds);
+      $('countdown').textContent = txt;
+      const fc = $('finalCountdown');
+      if (fc) fc.textContent = txt;
+      const timeEl = $('executeTime');
+      if (timeEl) timeEl.textContent = txt;
+      if (seconds === 0) setExecuteState('ready');
+    }
+  }
+  setInterval(updateCountdown, 1000);
+
+  // Execute button click
+  $('executeBtn').addEventListener('click', () => {
+    if (executeState !== 'ready') return;
+    setExecuteState('executing');
+
+    const flash = document.createElement('div');
+    flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle at center, rgba(255,201,60,0.6), transparent 60%);pointer-events:none;z-index:200;animation:flashFade 0.9s forwards;';
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 900);
+
+    setTimeout(() => {
+      roundNum++;
+      seconds = 15 * 60;
+      $('countdown').textContent = fmt(seconds);
+      const fc = $('finalCountdown');
+      if (fc) fc.textContent = fmt(seconds);
+      document.querySelector('.game-header h3').innerHTML = '🔮 <span data-i18n="game.round">' + (I18N[currentLang]['game.round'] || 'Round') + '</span> #' + String(roundNum).padStart(5, '0');
+      setExecuteState('counting');
+    }, 2500);
+  });
+
+  // ============ CHAINLINK PRICES + TRADINGVIEW CHART ============
+  // Architecture (same as PancakeSwap Prediction):
+  //   - Chart visual:   TradingView Advanced Charts widget (Binance BTCUSDT data)
+  //   - Lock/Live price: Chainlink BSC BTC/USD feed — same feed the contract settles on
+  // The chart is reference; settlement uses Chainlink. Both are shown in the header.
+
+  const BTC_FEED = '0x264990fbd0A4796A3E3d8E37C4d5F87a3aCa5Ebf';
+  const FEED_DECIMALS = 8;
+  const BSC_RPCS = [
+    'https://bsc-dataseed.binance.org/',
+    'https://bsc-dataseed1.defibit.io/',
+    'https://bsc.publicnode.com/',
+    'https://1rpc.io/bnb',
+  ];
+  const PRICE_REFRESH_MS = 12_000;
+
+  let activeRpc = 0;
+  let btcPrice = 0;
+  let lockPrice = 0;
+  let chartReady = true;  // chart UI doesn't depend on Chainlink anymore
+
+  // ---------- TradingView widget init ----------
+  function initTradingView() {
+    if (typeof TradingView === 'undefined') {
+      // tv.js still loading — retry shortly
+      setTimeout(initTradingView, 200);
+      return;
+    }
+    new TradingView.widget({
+      width: '100%',
+      height: '100%',
+      symbol: 'BINANCE:BTCUSDT',
+      interval: '1',
+      timezone: 'Etc/UTC',
+      theme: 'light',
+      style: '1',
+      locale: 'en',
+      toolbar_bg: '#FAF9FF',
+      enable_publishing: false,
+      allow_symbol_change: false,
+      save_image: false,
+      hide_side_toolbar: true,
+      hide_top_toolbar: false,
+      withdateranges: false,
+      details: false,
+      hotlist: false,
+      calendar: false,
+      studies: [],
+      backgroundColor: '#FFFFFF',
+      gridColor: 'rgba(26, 17, 64, 0.06)',
+      container_id: 'tradingview_btc',
+    });
+  }
+  initTradingView();
+
+  // ---------- RPC helpers (Chainlink price reads) ----------
+  async function rpc(method, params) {
+    let lastErr;
+    for (let i = 0; i < BSC_RPCS.length; i++) {
+      const url = BSC_RPCS[(activeRpc + i) % BSC_RPCS.length];
+      try {
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', method, params, id: 1 }),
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        if (j.error) throw new Error(j.error.message);
+        activeRpc = (activeRpc + i) % BSC_RPCS.length;
+        return j.result;
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('All RPCs failed');
+  }
+
+  function decodeRound(hex) {
+    if (!hex) throw new Error('Empty result');
+    hex = hex.startsWith('0x') ? hex.slice(2) : hex;
+    if (hex.length < 320) throw new Error('Invalid round data');
+    return {
+      roundId: BigInt('0x' + hex.slice(0, 64)),
+      answer: BigInt('0x' + hex.slice(64, 128)),
+      updatedAt: Number(BigInt('0x' + hex.slice(192, 256))),
+    };
+  }
+
+  async function fetchLatestRound() {
+    const r = await rpc('eth_call', [{ to: BTC_FEED, data: '0xfeaf968c' }, 'latest']);
+    return decodeRound(r);
+  }
+
+  async function fetchRound(roundId) {
+    const idHex = roundId.toString(16).padStart(64, '0');
+    const r = await rpc('eth_call', [{ to: BTC_FEED, data: '0x9a6fc8f5' + idHex }, 'latest']);
+    return decodeRound(r);
+  }
+
+  // ---------- Display ----------
+  function formatFull(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function formatCompact(n) { return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+
+  function updateAllPriceDisplays() {
+    if (btcPrice > 0) {
+      $('livePrice').textContent = formatFull(btcPrice);
+      $('chartLivePrice').textContent = formatCompact(btcPrice);
+    }
+    if (lockPrice > 0) {
+      $('chartLockPrice').textContent = formatCompact(lockPrice);
+      const lockPill = document.querySelector('.price-pill.flame .price-pill-value');
+      if (lockPill) lockPill.textContent = formatFull(lockPrice);
+    }
+  }
+
+  // Stub for compatibility (other parts of the dApp call renderKline()
+  // when contract data updates — chart is now self-driving via TradingView)
+  function renderKline() {}
+
+  // ---------- Lifecycle ----------
+  async function loadChainlinkPrices() {
+    try {
+      const latest = await fetchLatestRound();
+      btcPrice = Number(latest.answer) / 10 ** FEED_DECIMALS;
+
+      // Demo lock price: ~8 minutes ago. Replaced by real lockPrice
+      // from contract.rounds(currentEpoch - 1).lockPrice once deployed.
+      const targetT = latest.updatedAt - 8 * 60;
+      // Fetch a few historical rounds in parallel to find one near targetT
+      const fetches = [];
+      for (let i = 1; i <= 12; i++) fetches.push(fetchRound(latest.roundId - BigInt(i)).catch(() => null));
+      const past = (await Promise.all(fetches)).filter(Boolean);
+      if (past.length > 0) {
+        const nearest = past.reduce((b, p) =>
+          Math.abs(p.updatedAt - targetT) < Math.abs(b.updatedAt - targetT) ? p : b
+        );
+        lockPrice = Number(nearest.answer) / 10 ** FEED_DECIMALS;
+      } else {
+        lockPrice = btcPrice * 0.998;
+      }
+
+      updateAllPriceDisplays();
+      setInterval(refreshLivePrice, PRICE_REFRESH_MS);
+    } catch (e) {
+      console.warn('[Chainlink] failed, using mock prices:', e);
+      btcPrice = 106847.21;
+      lockPrice = 106420.50;
+      updateAllPriceDisplays();
+      // Slow drift mock
+      setInterval(() => {
+        btcPrice += (Math.random() - 0.5) * 60;
+        updateAllPriceDisplays();
+      }, 3000);
+    }
+  }
+
+  async function refreshLivePrice() {
+    try {
+      const latest = await fetchLatestRound();
+      btcPrice = Number(latest.answer) / 10 ** FEED_DECIMALS;
+      updateAllPriceDisplays();
+    } catch (e) { /* keep last known */ }
+  }
+
+  loadChainlinkPrices();
+
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  // ============================================================
+  //                    DELPHI dAPP MODULE
+  // ============================================================
+  // Wallet connect, contract reads/writes, betting, claim, dividend.
+  // Uses ethers.js v6 UMD (loaded in <head>).
+  //
+  // ⚠️ DEPLOY STEPS — fill these in after deploying your contracts:
+  //   1. PREDICTION_ADDR ← address of BTCPredictionDelphi.sol
+  //   2. TOKEN_ADDR      ← your $DELPHI ERC20 token address
+  //   3. (Optional) adjust TOKEN_DECIMALS if your token isn't 18 decimals
+  // While these are zero, the page runs in Demo Mode (UI works, txs are no-ops).
+  // ============================================================
+
+  const DAPP = {
+    CHAIN_ID: 56,           // BSC mainnet
+    CHAIN_HEX: '0x38',
+    PREDICTION_ADDR: '0x0000000000000000000000000000000000000000',
+    TOKEN_ADDR:      '0x0000000000000000000000000000000000000000',
+    TOKEN_DECIMALS: 18,
+    PREDICTION_ABI: [
+      'function currentEpoch() view returns (uint256)',
+      'function rounds(uint256) view returns (uint256 epoch, uint256 startTimestamp, uint256 lockTimestamp, uint256 closeTimestamp, int256 lockPrice, int256 closePrice, uint80 lockOracleId, uint80 closeOracleId, uint256 bullAmount, uint256 bearAmount, uint256 rewardPool, bool oracleCalled)',
+      'function ledger(uint256, address) view returns (uint8 position, uint256 amount, bool claimed)',
+      'function lossWeight(address) view returns (uint256)',
+      'function totalLossWeight() view returns (uint256)',
+      'function pendingDividend(address) view returns (uint256 claimable, uint256 lockedInCooldown)',
+      'function dividendCooldownEnd(address) view returns (uint256)',
+      'function minBetAmount() view returns (uint256)',
+      'function isClaimable(uint256, address) view returns (bool)',
+      'function getUserRoundsLength(address) view returns (uint256)',
+      'function userRoundsSlice(address, uint256, uint256) view returns (uint256[])',
+      'function betBull(uint256 epoch, uint256 amount)',
+      'function betBear(uint256 epoch, uint256 amount)',
+      'function claim(uint256[] epochs)',
+      'function executeRound()',
+      'function claimDividend()',
+    ],
+    ERC20_ABI: [
+      'function balanceOf(address) view returns (uint256)',
+      'function allowance(address, address) view returns (uint256)',
+      'function approve(address, uint256) returns (bool)',
+      'function symbol() view returns (string)',
+    ],
+  };
+  const ZERO = '0x0000000000000000000000000000000000000000';
+  const isDeployed = () => DAPP.PREDICTION_ADDR !== ZERO && DAPP.TOKEN_ADDR !== ZERO;
+
+  if (!isDeployed()) {
+    document.getElementById('demoBanner').style.display = 'block';
+  }
+
+  // ============ TOAST ============
+  const toastContainer = document.getElementById('toastContainer');
+  function showToast(msg, kind = 'info', extra = '') {
+    const el = document.createElement('div');
+    el.className = 'toast ' + kind;
+    const icons = { success: '🎉', error: '😵', info: '⏳' };
+    el.innerHTML = `<span class="icon">${icons[kind] || '✨'}</span><div class="body">${msg}${extra ? `<small>${extra}</small>` : ''}</div>`;
+    toastContainer.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('removing');
+      setTimeout(() => el.remove(), 300);
+    }, 4500);
+    return el;
+  }
+  function shortAddr(a) { return a.slice(0, 6) + '…' + a.slice(-4); }
+  function shortErr(e) {
+    const m = e?.shortMessage || e?.reason || e?.message || String(e);
+    return m.replace(/^[^:]*:\s*/, '').slice(0, 90);
+  }
+
+  // ============ WALLET STATE ============
+  const wallet = {
+    provider: null,
+    signer: null,
+    address: null,
+    chainId: null,
+    bnbBalance: 0n,
+    connected: false,
+  };
+  let predictionRO = null; // read-only via public RPC
+  let predictionRW = null; // signer-bound for txs
+  let tokenRO = null;
+  let tokenRW = null;
+  let readProvider = null;
+
+  function makeReadProvider() {
+    // Use BSC public RPC for cheap reads (Chainlink K-line uses same RPCs)
+    if (!readProvider) {
+      readProvider = new ethers.JsonRpcProvider(BSC_RPCS[0]);
+    }
+    return readProvider;
+  }
+
+  function setupReadOnlyContracts() {
+    if (!isDeployed()) return;
+    const p = makeReadProvider();
+    predictionRO = new ethers.Contract(DAPP.PREDICTION_ADDR, DAPP.PREDICTION_ABI, p);
+    tokenRO      = new ethers.Contract(DAPP.TOKEN_ADDR,      DAPP.ERC20_ABI,      p);
+  }
+
+  // ============ CONNECT ============
+  async function connectWallet() {
+    if (!window.ethereum) {
+      showToast('No wallet detected', 'error', 'Install MetaMask, Trust Wallet, or OKX Wallet.');
+      return;
+    }
+    try {
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      await provider.send('eth_requestAccounts', []);
+      const network = await provider.getNetwork();
+      if (Number(network.chainId) !== DAPP.CHAIN_ID) {
+        await switchToBSC();
+      }
+      const signer = await provider.getSigner();
+      wallet.provider = provider;
+      wallet.signer   = signer;
+      wallet.address  = await signer.getAddress();
+      wallet.chainId  = DAPP.CHAIN_ID;
+      wallet.connected = true;
+
+      if (isDeployed()) {
+        predictionRW = new ethers.Contract(DAPP.PREDICTION_ADDR, DAPP.PREDICTION_ABI, signer);
+        tokenRW      = new ethers.Contract(DAPP.TOKEN_ADDR,      DAPP.ERC20_ABI,      signer);
+      }
+
+      window.ethereum.removeAllListeners?.('accountsChanged');
+      window.ethereum.removeAllListeners?.('chainChanged');
+      window.ethereum.on('accountsChanged', () => location.reload());
+      window.ethereum.on('chainChanged', () => location.reload());
+
+      updateWalletUI();
+      showToast('Wallet connected', 'success', shortAddr(wallet.address));
+      await refreshAll();
+    } catch (e) {
+      showToast('Connect failed', 'error', shortErr(e));
+    }
+  }
+
+  async function switchToBSC() {
+    try {
+      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: DAPP.CHAIN_HEX }] });
+    } catch (e) {
+      if (e.code === 4902) {
+        await window.ethereum.request({
+          method: 'wallet_addEthereumChain',
+          params: [{
+            chainId: DAPP.CHAIN_HEX,
+            chainName: 'BNB Smart Chain',
+            nativeCurrency: { name: 'BNB', symbol: 'BNB', decimals: 18 },
+            rpcUrls: ['https://bsc-dataseed.binance.org/'],
+            blockExplorerUrls: ['https://bscscan.com/'],
+          }],
+        });
+      } else throw e;
+    }
+  }
+
+  function updateWalletUI() {
+    const btn = document.getElementById('connectBtn');
+    const promptCard = document.getElementById('connectPromptCard');
+    const statsCard = document.getElementById('userStatsCard');
+    const roundsCard = document.getElementById('userRoundsCard');
+    if (wallet.connected) {
+      btn.outerHTML = `<button class="wallet-pill" id="connectBtn" title="${wallet.address}">
+        <span class="pill-dot"></span>
+        ${shortAddr(wallet.address)}
+        <span class="pill-bal" id="bnbBal">— BNB</span>
+      </button>`;
+      // Re-bind (outerHTML replaced the element)
+      document.getElementById('connectBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(wallet.address);
+        showToast('Address copied', 'info', shortAddr(wallet.address));
+      });
+      promptCard.style.display = 'none';
+      statsCard.style.display = 'block';
+      roundsCard.style.display = 'block';
+    } else {
+      promptCard.style.display = 'block';
+      statsCard.style.display = 'none';
+      roundsCard.style.display = 'none';
+    }
+  }
+
+  // ============ READ ROUND DATA ============
+  async function refreshRound() {
+    if (!isDeployed() || !predictionRO) return;
+    try {
+      const epoch = await predictionRO.currentEpoch();
+      const round = await predictionRO.rounds(epoch);
+      const lockedRound = epoch > 1n ? await predictionRO.rounds(epoch - 1n) : null;
+
+      // Round number
+      document.querySelector('.game-header h3').innerHTML =
+        '🔮 <span data-i18n="game.round">' + (I18N[currentLang]['game.round'] || 'Round') + '</span> #' + String(epoch).padStart(5, '0');
+
+      // Lock price (from previous round which got locked just now)
+      if (lockedRound && lockedRound.lockPrice > 0n) {
+        lockPrice = Number(lockedRound.lockPrice) / 1e8;
+        updateAllPriceDisplays();
+        renderKline();
+      }
+
+      // Pool sizes
+      const bullAmt = Number(ethers.formatUnits(round.bullAmount, DAPP.TOKEN_DECIMALS));
+      const bearAmt = Number(ethers.formatUnits(round.bearAmount, DAPP.TOKEN_DECIMALS));
+      const total = bullAmt + bearAmt;
+      $('bullPool').textContent = bullAmt.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' $DELPHI';
+      $('bearPool').textContent = bearAmt.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' $DELPHI';
+      $('bullBar').style.width = total > 0 ? (bullAmt / total * 100) + '%' : '50%';
+      $('bearBar').style.width = total > 0 ? (bearAmt / total * 100) + '%' : '50%';
+
+      // Pari-mutuel payout estimate: 40% of loser pool to winners
+      // payout = (bet + bet/winnerSide * 0.4 * loserPool) / bet = 1 + 0.4 * loserPool / winnerSide
+      const bullPayout = bearAmt > 0 && bullAmt > 0 ? 1 + 0.4 * bearAmt / bullAmt : 1.4;
+      const bearPayout = bullAmt > 0 && bearAmt > 0 ? 1 + 0.4 * bullAmt / bearAmt : 1.4;
+      $('bullPayout').textContent = bullPayout.toFixed(2) + '×';
+      $('bearPayout').textContent = bearPayout.toFixed(2) + '×';
+
+      // Countdown — derive from on-chain lockTimestamp
+      const lockTime = Number(round.lockTimestamp);
+      const now = Math.floor(Date.now() / 1000);
+      seconds = Math.max(0, lockTime - now);
+      // Switch executeBtn state if round is past closeTimestamp
+      const closeTime = Number(round.closeTimestamp);
+      if (closeTime > 0 && now >= closeTime && executeState === 'counting') {
+        setExecuteState('ready');
+      }
+
+      // User's bet for current round
+      if (wallet.connected) {
+        const bet = await predictionRO.ledger(epoch, wallet.address);
+        const ex = $('existingBet');
+        if (bet.amount > 0n) {
+          const pos = bet.position == 0 ? '📈 UP' : '📉 DOWN';
+          ex.textContent = `Your bet this round: ${ethers.formatUnits(bet.amount, DAPP.TOKEN_DECIMALS)} $DELPHI on ${pos}`;
+          ex.classList.add('visible');
+        } else {
+          ex.classList.remove('visible');
+        }
+      }
+    } catch (e) {
+      console.warn('[refreshRound]', e);
+    }
+  }
+
+  // ============ READ USER DATA ============
+  async function refreshUserData() {
+    if (!wallet.connected || !isDeployed() || !predictionRO || !tokenRO) return;
+    try {
+      const [bal, lossW, totalLossW, pending, cooldownEnd, bnbBal] = await Promise.all([
+        tokenRO.balanceOf(wallet.address),
+        predictionRO.lossWeight(wallet.address),
+        predictionRO.totalLossWeight(),
+        predictionRO.pendingDividend(wallet.address),
+        predictionRO.dividendCooldownEnd(wallet.address),
+        readProvider.getBalance(wallet.address),
+      ]);
+
+      wallet.bnbBalance = bnbBal;
+      const balNum = Number(ethers.formatUnits(bal, DAPP.TOKEN_DECIMALS));
+      $('myBalance').textContent = balNum.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      $('betBalance').textContent = 'Balance: ' + balNum.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const bnbBalNum = Number(ethers.formatEther(bnbBal));
+      const bnbBalEl = document.getElementById('bnbBal');
+      if (bnbBalEl) bnbBalEl.textContent = bnbBalNum.toFixed(3) + ' BNB';
+
+      const lossWNum = Number(ethers.formatUnits(lossW, DAPP.TOKEN_DECIMALS));
+      const totalNum = Number(ethers.formatUnits(totalLossW, DAPP.TOKEN_DECIMALS));
+      $('myLossWeight').textContent = lossWNum.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      $('myLossShare').textContent = totalNum > 0
+        ? (lossWNum / totalNum * 100).toFixed(2) + '% of total'
+        : '— of total';
+
+      const claimable = Number(ethers.formatEther(pending[0]));
+      const locked = Number(ethers.formatEther(pending[1]));
+      $('myDividend').textContent = claimable.toFixed(4);
+      const cooldownEndN = Number(cooldownEnd);
+      const nowSec = Math.floor(Date.now() / 1000);
+      if (cooldownEndN > nowSec) {
+        const remaining = cooldownEndN - nowSec;
+        const hrs = Math.floor(remaining / 3600);
+        const mins = Math.floor((remaining % 3600) / 60);
+        $('myCooldown').textContent = `Cooldown: ${hrs}h ${mins}m · Locked: ${locked.toFixed(4)} BNB`;
+      } else if (locked > 0) {
+        $('myCooldown').textContent = `+ ${locked.toFixed(4)} BNB locked, syncing…`;
+      } else {
+        $('myCooldown').textContent = '\u00A0';
+      }
+
+      // Past rounds
+      await refreshUserRounds();
+    } catch (e) {
+      console.warn('[refreshUserData]', e);
+    }
+  }
+
+  async function refreshUserRounds() {
+    if (!wallet.connected || !predictionRO) return;
+    try {
+      const total = await predictionRO.getUserRoundsLength(wallet.address);
+      const totalN = Number(total);
+      if (totalN === 0) return;
+      // Get last 20 rounds
+      const from = Math.max(0, totalN - 20);
+      const epochs = await predictionRO.userRoundsSlice(wallet.address, from, totalN);
+
+      const list = $('pastRoundsList');
+      const items = [];
+      for (let i = epochs.length - 1; i >= 0; i--) {
+        const e = epochs[i];
+        const [round, bet] = await Promise.all([
+          predictionRO.rounds(e),
+          predictionRO.ledger(e, wallet.address),
+        ]);
+        let result = 'pending', resultClass = 'pending';
+        let action = '';
+        if (round.oracleCalled) {
+          if (round.closePrice > round.lockPrice) {
+            result = bet.position == 0 ? 'WON' : 'LOST';
+          } else if (round.closePrice < round.lockPrice) {
+            result = bet.position == 1 ? 'WON' : 'LOST';
+          } else {
+            result = 'TIE';
+          }
+          resultClass = result === 'WON' ? 'won' : (result === 'LOST' ? 'lost' : 'pending');
+          if (!bet.claimed && (result === 'WON' || result === 'TIE')) {
+            action = `<button data-claim-epoch="${e}">Claim</button>`;
+          } else if (bet.claimed) {
+            action = '<span style="font-size:11px;color:var(--twilight);">claimed</span>';
+          }
+        }
+        const pos = bet.position == 0 ? 'UP' : 'DOWN';
+        items.push(`<div class="past-round">
+          <span class="epoch">#${String(e).padStart(5,'0')}</span>
+          <span class="pos ${pos === 'UP' ? 'bull' : 'bear'}">${pos}</span>
+          <span>${ethers.formatUnits(bet.amount, DAPP.TOKEN_DECIMALS)}</span>
+          <span class="result ${resultClass}">${result}</span>
+          ${action}
+        </div>`);
+      }
+      list.innerHTML = items.join('') || '<div style="text-align:center;padding:20px;color:var(--twilight);">No bets yet</div>';
+
+      // Bind claim buttons
+      list.querySelectorAll('button[data-claim-epoch]').forEach(b => {
+        b.addEventListener('click', () => claimWinnings([BigInt(b.dataset.claimEpoch)]));
+      });
+    } catch (e) {
+      console.warn('[refreshUserRounds]', e);
+    }
+  }
+
+  // ============ ACTIONS ============
+  async function placeBet(direction) {
+    if (!isDeployed()) {
+      showToast('Demo mode', 'info', 'Set contract addresses to enable real bets');
+      return;
+    }
+    if (!wallet.connected) { await connectWallet(); if (!wallet.connected) return; }
+    const amountStr = $('betAmount').value;
+    if (!amountStr || parseFloat(amountStr) <= 0) {
+      showToast('Enter a bet amount', 'error');
+      return;
+    }
+    let amountWei;
+    try { amountWei = ethers.parseUnits(amountStr, DAPP.TOKEN_DECIMALS); }
+    catch { showToast('Invalid amount', 'error'); return; }
+
+    try {
+      // Check allowance
+      const allowance = await tokenRO.allowance(wallet.address, DAPP.PREDICTION_ADDR);
+      if (allowance < amountWei) {
+        showToast('Approving $DELPHI…', 'info', 'Confirm in wallet');
+        const tx1 = await tokenRW.approve(DAPP.PREDICTION_ADDR, ethers.MaxUint256);
+        await tx1.wait();
+        showToast('Approved!', 'success');
+      }
+
+      const epoch = await predictionRO.currentEpoch();
+      showToast(`Betting ${direction.toUpperCase()}…`, 'info', 'Confirm in wallet');
+      const tx = direction === 'bull'
+        ? await predictionRW.betBull(epoch, amountWei)
+        : await predictionRW.betBear(epoch, amountWei);
+      const receipt = await tx.wait();
+      showToast(`Bet placed on ${direction.toUpperCase()}! 🎯`, 'success', 'tx ' + receipt.hash.slice(0,10) + '…');
+      await refreshAll();
+    } catch (e) {
+      showToast('Bet failed', 'error', shortErr(e));
+    }
+  }
+
+  async function claimWinnings(epochs) {
+    if (!isDeployed() || !wallet.connected) return;
+    try {
+      showToast('Claiming…', 'info', `${epochs.length} round(s)`);
+      const tx = await predictionRW.claim(epochs);
+      const receipt = await tx.wait();
+      showToast('Claimed! 💰', 'success', 'tx ' + receipt.hash.slice(0,10) + '…');
+      await refreshUserData();
+    } catch (e) {
+      showToast('Claim failed', 'error', shortErr(e));
+    }
+  }
+
+  async function claimAllWinnings() {
+    if (!isDeployed() || !wallet.connected || !predictionRO) return;
+    try {
+      const total = await predictionRO.getUserRoundsLength(wallet.address);
+      const totalN = Number(total);
+      if (totalN === 0) { showToast('No rounds to claim', 'info'); return; }
+      const from = Math.max(0, totalN - 50);
+      const epochs = await predictionRO.userRoundsSlice(wallet.address, from, totalN);
+      const claimable = [];
+      for (const e of epochs) {
+        const ok = await predictionRO.isClaimable(e, wallet.address);
+        if (ok) claimable.push(e);
+      }
+      if (claimable.length === 0) { showToast('Nothing to claim right now', 'info'); return; }
+      await claimWinnings(claimable);
+    } catch (e) {
+      showToast('Claim-all failed', 'error', shortErr(e));
+    }
+  }
+
+  async function claimDividendBNB() {
+    if (!isDeployed()) { showToast('Demo mode', 'info'); return; }
+    if (!wallet.connected) { await connectWallet(); if (!wallet.connected) return; }
+    try {
+      showToast('Claiming BNB dividend…', 'info', 'Confirm in wallet');
+      const tx = await predictionRW.claimDividend();
+      const receipt = await tx.wait();
+      showToast('BNB received! 💜', 'success', 'tx ' + receipt.hash.slice(0,10) + '…');
+      await refreshUserData();
+    } catch (e) {
+      showToast('Dividend claim failed', 'error', shortErr(e));
+    }
+  }
+
+  // Real on-chain executeRound — replaces the mock in the bell button
+  async function callExecuteRound() {
+    if (!isDeployed() || !wallet.connected) {
+      showToast('Connect wallet first', 'info');
+      return false;
+    }
+    try {
+      showToast('Ringing the bell…', 'info', 'Settling round on-chain');
+      const tx = await predictionRW.executeRound();
+      const receipt = await tx.wait();
+      showToast('Round settled! ✨', 'success', 'tx ' + receipt.hash.slice(0,10) + '…');
+      await refreshAll();
+      return true;
+    } catch (e) {
+      showToast('Execute failed', 'error', shortErr(e));
+      return false;
+    }
+  }
+
+  async function refreshAll() {
+    await Promise.all([refreshRound(), refreshUserData()]);
+  }
+
+  // ============ WIRE UP UI ============
+  setupReadOnlyContracts();
+
+  document.getElementById('connectBtn').addEventListener('click', (e) => { e.preventDefault(); connectWallet(); });
+  document.getElementById('connectPromptBtn').addEventListener('click', connectWallet);
+  document.getElementById('claimDividendBtn').addEventListener('click', claimDividendBNB);
+  document.getElementById('claimAllBtn').addEventListener('click', claimAllWinnings);
+  document.getElementById('betBullBtn').addEventListener('click', (e) => { e.preventDefault(); placeBet('bull'); });
+  document.getElementById('betBearBtn').addEventListener('click', (e) => { e.preventDefault(); placeBet('bear'); });
+
+  // Quick amount buttons
+  document.querySelectorAll('.bet-quick button').forEach(b => {
+    b.addEventListener('click', () => {
+      const a = b.dataset.amount;
+      if (a === 'max') {
+        const balText = document.getElementById('betBalance').textContent.replace(/[^0-9.]/g, '');
+        document.getElementById('betAmount').value = balText || '0';
+      } else {
+        document.getElementById('betAmount').value = a;
+      }
+    });
+  });
+  document.getElementById('betBalance').addEventListener('click', () => {
+    const balText = document.getElementById('betBalance').textContent.replace(/[^0-9.]/g, '');
+    document.getElementById('betAmount').value = balText || '0';
+  });
+
+  // Override executeBtn click to call real contract when connected
+  const _originalExecuteHandler = $('executeBtn').onclick;
+  $('executeBtn').addEventListener('click', async (e) => {
+    if (executeState !== 'ready') return;
+    if (wallet.connected && isDeployed()) {
+      e.stopImmediatePropagation();
+      setExecuteState('executing');
+      const ok = await callExecuteRound();
+      if (ok) {
+        roundNum++;
+        seconds = 15 * 60;
+        setExecuteState('counting');
+      } else {
+        setExecuteState('ready');
+      }
+    }
+    // else: existing mock handler runs
+  }, true); // capture phase
+
+  // Auto-refresh on-chain data every 12s when wallet is connected
+  setInterval(() => {
+    if (wallet.connected && isDeployed()) refreshAll();
+  }, 12000);
+
+  // If wallet was previously authorized, auto-reconnect silently
+  if (window.ethereum && window.ethereum.selectedAddress) {
+    connectWallet().catch(() => {});
+  }
+
+  // ============================================================
+  //                  END dAPP MODULE
+  // ============================================================
+
+  // Apply language on load
+  applyLang(detectLang());
+</script>
+
+</body>
+</html>

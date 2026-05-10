@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Simplified DELPHI mark for favicons and tiny sizes (16-48px). 
+     Removes decorative stars and stand for clarity at low resolution. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>DELPHI Icon</title>
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFD9EE"/>
+      <stop offset="55%" stop-color="#FF7AC6"/>
+      <stop offset="100%" stop-color="#7B5CD6"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="35%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#FFE5F5"/>
+      <stop offset="75%" stop-color="#FF7AC6"/>
+      <stop offset="100%" stop-color="#5B3FB7"/>
+    </radialGradient>
+  </defs>
+
+  <!-- BG circle -->
+  <circle cx="32" cy="32" r="30" fill="url(#bg)" stroke="#1F1452" stroke-width="3"/>
+
+  <!-- Crystal ball -->
+  <circle cx="32" cy="34" r="18" fill="url(#ball)" stroke="#1F1452" stroke-width="2.5"/>
+
+  <!-- BTC ₿ as compact path -->
+  <g transform="translate(32 34) scale(0.27)" fill="#FFC93C" stroke="#1F1452" stroke-width="6" stroke-linejoin="round">
+    <rect x="-22" y="-36" width="14" height="72" rx="2"/>
+    <rect x="-15" y="-44" width="6" height="14" rx="1"/>
+    <rect x="-3" y="-44" width="6" height="14" rx="1"/>
+    <rect x="-15" y="30" width="6" height="14" rx="1"/>
+    <rect x="-3" y="30" width="6" height="14" rx="1"/>
+    <path d="M-8,-30 L8,-30 Q22,-30 22,-15 Q22,0 8,0 L-8,0 Z"/>
+    <path d="M-8,0 L12,0 Q26,0 26,15 Q26,30 12,30 L-8,30 Z"/>
+  </g>
+
+  <!-- Single highlight -->
+  <ellipse cx="26" cy="28" rx="6" ry="3.5" fill="#FFFFFF" opacity="0.7" transform="rotate(-25 26 28)"/>
+</svg>

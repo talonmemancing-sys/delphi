@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DELPHI horizontal wordmark for site headers and social banners.
+     For pixel-perfect rendering everywhere, open in Inkscape/Illustrator and 
+     convert the text element to outlined paths (the embedded font is Bagel Fat One). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 192" width="640" height="192">
+  <title>DELPHI Wordmark</title>
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFD9EE"/>
+      <stop offset="55%" stop-color="#FF7AC6"/>
+      <stop offset="100%" stop-color="#7B5CD6"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="35%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#FFE5F5"/>
+      <stop offset="75%" stop-color="#FF7AC6"/>
+      <stop offset="100%" stop-color="#5B3FB7"/>
+    </radialGradient>
+    <linearGradient id="stand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD55C"/>
+      <stop offset="100%" stop-color="#F0A500"/>
+    </linearGradient>
+    <!-- Display font: ships embedded so it renders consistently -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- ===== LOGO MARK (left) ===== -->
+  <g transform="translate(96 96) scale(0.65) translate(-128 -128)">
+    <circle cx="128" cy="128" r="120" fill="url(#bg)"/>
+    <circle cx="128" cy="128" r="120" fill="none" stroke="#1F1452" stroke-width="8"/>
+    <circle cx="128" cy="128" r="108" fill="none" stroke="#1F1452" stroke-width="2" stroke-dasharray="3 7" opacity="0.45"/>
+
+    <g fill="#FFC93C" stroke="#1F1452" stroke-width="3" stroke-linejoin="round">
+      <path d="M52,76 L57,93 L74,98 L57,103 L52,120 L47,103 L30,98 L47,93 Z" transform="rotate(10 52 98)"/>
+      <path d="M210,86 L213,99 L226,102 L213,105 L210,118 L207,105 L194,102 L207,99 Z" transform="rotate(-12 210 102)"/>
+      <path d="M58,182 L61,193 L72,196 L61,199 L58,210 L55,199 L44,196 L55,193 Z" transform="rotate(18 58 196)"/>
+    </g>
+
+    <path d="M88,206 Q128,200 168,206 L160,222 L96,222 Z" fill="url(#stand)" stroke="#1F1452" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="128" cy="206" rx="40" ry="5" fill="#F0A500" stroke="#1F1452" stroke-width="3"/>
+
+    <circle cx="128" cy="138" r="78" fill="#FF7AC6" opacity="0.3"/>
+    <circle cx="128" cy="138" r="64" fill="url(#ball)" stroke="#1F1452" stroke-width="6"/>
+
+    <g transform="translate(128 138)">
+      <g fill="#FFC93C" stroke="#1F1452" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-22" y="-36" width="14" height="72" rx="2"/>
+        <rect x="-15" y="-44" width="6" height="14" rx="1"/>
+        <rect x="-3" y="-44" width="6" height="14" rx="1"/>
+        <rect x="-15" y="30" width="6" height="14" rx="1"/>
+        <rect x="-3" y="30" width="6" height="14" rx="1"/>
+        <path d="M-8,-30 L8,-30 Q22,-30 22,-15 Q22,0 8,0 L-8,0 Z"/>
+        <path d="M-8,0 L12,0 Q26,0 26,15 Q26,30 12,30 L-8,30 Z"/>
+      </g>
+    </g>
+
+    <ellipse cx="105" cy="118" rx="22" ry="13" fill="#FFFFFF" opacity="0.7" transform="rotate(-25 105 118)"/>
+    <circle cx="158" cy="172" r="5" fill="#FFFFFF" opacity="0.65"/>
+    <circle cx="115" cy="180" r="3" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+
+  <!-- ===== WORDMARK (right) ===== -->
+  <text x="200" y="118" font-family="'Bagel Fat One', 'Lilita One', 'Impact', 'Arial Black', sans-serif"
+        font-size="100" font-weight="900" letter-spacing="-2"
+        fill="#7B5CD6" stroke="#1F1452" stroke-width="3" paint-order="stroke">DELPHI</text>
+
+  <!-- Tagline beneath -->
+  <text x="200" y="155" font-family="'Bagel Fat One', 'Lilita One', sans-serif"
+        font-size="20" letter-spacing="3" fill="#1F1452" opacity="0.7">THE ORACLE OF BNB CHAIN</text>
+
+  <!-- Decorative squiggle under wordmark -->
+  <path d="M200,170 Q230,164 260,170 T320,170 T380,170 T440,170 T500,170 T560,170"
+        fill="none" stroke="#FF7AC6" stroke-width="4" stroke-linecap="round"/>
+</svg>
